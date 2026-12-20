@@ -133,7 +133,8 @@ td:first-child{font-weight:700;direction:ltr}
 .foot{padding:16px 20px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot p{text-align:center}
 .under{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;color:var(--muted)}
-.sign{white-space:nowrap;font:500 12px/1.4 'Neue Haas Grotesk Display Pro','Helvetica Neue',Arial,sans-serif}
+.sign{font-size:13.5px;line-height:1.5;text-align:center}
+@media(max-width:440px){.under{flex-direction:column;gap:10px}}
 .tg{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:999px;background:#229ED9;color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
 
 /* التحويل */
@@ -189,8 +190,6 @@ td:first-child{font-weight:700;direction:ltr}
 body{transition:background-color .3s ease}
 .intro-on :is(.home p,.home h1,.pick,.under){animation:rise .6s var(--out) both}
 .intro-on .home h1{animation-delay:60ms}.intro-on .pick{animation-delay:140ms}.intro-on .pick+.pick{animation-delay:210ms}.intro-on .under{animation-delay:320ms}
-.intro-on .art i{animation:up .7s var(--out) both;animation-delay:calc(380ms + var(--i)*60ms)}
-.intro-on .go{animation:go .6s var(--out) .5s both}.intro-on .dest{animation:dest .5s var(--out) .68s both;transform-box:fill-box;transform-origin:center}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes go{from{opacity:0;transform:translateX(22px)}}
@@ -226,7 +225,80 @@ body{transition:background-color .3s ease}
   .course{grid-template-columns:1fr 104px 112px 40px 36px;align-items:center}
   .course input{grid-column:1}.pts{grid-column:4;grid-row:1}.x{grid-column:5}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-property:opacity,color,background-color,border-color!important}}
+/* الذكر */
+.home .dhikr{margin-top:44px;text-align:center;font-size:clamp(15px,4vw,17px);color:var(--primary);line-height:1.6;min-height:2em;display:flex;justify-content:center;align-items:center}
+.dhikr span{display:inline-block;transition:opacity .5s ease,transform .6s var(--out)}
+.dhikr span.out{opacity:0;transform:translateY(-10px)}
+.dhikr span.in{opacity:0;transform:translateY(10px);transition:none}
+.dhikr::before,.dhikr::after{content:'';display:block;width:5px;height:5px;border-radius:1.5px;background:var(--gold);transform:rotate(45deg);opacity:.7}
+.dhikr{gap:11px}.dhikr::before,.dhikr::after{flex:none}
+.intro-on .dhikr{animation:rise .6s var(--out) .45s both}
+/* زر الرجوع أسفل الصفحة */
+.back2{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(15,37,55,.28);
+  opacity:0;pointer-events:none;transform:translate(-50%,24px) scale(.96);transition:opacity .25s ease,transform .4s var(--out),background-color .16s ease}
+body:not(.at-home){padding-bottom:100px}
+.back2.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.back2.on:active{transform:translate(-50%,0) scale(.97)}
+.back2 svg{transition:transform .25s var(--out)}
+@media(hover:hover) and (pointer:fine){.back2:hover{background:var(--primary)}.back2:hover svg{transform:translateX(3px)}}
+/* ===== حركات إضافية ===== */
+body::before{content:'';position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(closest-side at 28% 32%,rgba(30,58,95,.10),transparent),radial-gradient(closest-side at 74% 68%,rgba(15,118,110,.10),transparent),radial-gradient(closest-side at 70% 22%,rgba(180,83,9,.06),transparent);
+  animation:drift 22s ease-in-out infinite alternate}
+body.at-home::before{opacity:1}
+@keyframes drift{to{transform:translate3d(6%,-5%,0) rotate(8deg)}}
+.art i{transform-origin:bottom;animation:breathe 3.6s ease-in-out calc(var(--i)*-.7s) infinite}
+.intro-on .art i{animation:up .7s var(--out) calc(380ms + var(--i)*60ms) both,breathe 3.6s ease-in-out calc(1.3s + var(--i)*.3s) infinite}
+@keyframes breathe{50%{transform:scaleY(.8)}}
+.go{animation:nudge 2.8s ease-in-out infinite}
+.dest{transform-box:fill-box;transform-origin:center;animation:beat 2.8s ease-in-out infinite}
+.intro-on .go{animation:go .6s var(--out) .5s both,nudge 2.8s ease-in-out 1.2s infinite}
+.intro-on .dest{animation:dest .5s var(--out) .68s both,beat 2.8s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(-7px)}}
+@keyframes beat{0%,100%{transform:none}50%{transform:scale(1.06)}}
+.art{transition:transform .45s var(--out)}
+.under .tg svg{transition:transform .3s var(--out)}
+.back svg{transition:transform .25s var(--out)}
+.btn{transition:transform .16s var(--out),background-color .16s ease,box-shadow .25s ease}
+.field,.course,.sel select,.qrow{transition:border-color .2s ease,box-shadow .25s ease,background-color .2s ease}
+.field:focus-within,.course:focus-within,.sel select:focus{box-shadow:0 0 0 4px rgba(30,58,95,.10)}
+.sel select:focus{outline:0;border-color:var(--primary)}
+.field label{transition:color .2s ease}.field:focus-within label{color:var(--primary)}
+.track[aria-checked=true],.dbtn[aria-checked=true]{animation:tick .35s var(--out)}
+@keyframes tick{40%{transform:scale(.97)}}
+.qrow>div{position:relative;gap:0!important;background:var(--soft);padding:4px;border-radius:12px}
+.qrow>div::before{content:'';position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:9px;background:var(--primary);box-shadow:0 2px 6px rgba(15,37,55,.18);opacity:0;transform:scale(.85);transition:transform .34s var(--io),opacity .2s ease}
+.qrow>div[data-v=y]::before{opacity:1;transform:none}
+.qrow>div[data-v=n]::before{opacity:1;transform:translateX(-100%)}
+.yn,.yn[aria-checked=true]{position:relative;background:transparent;transition:color .25s ease,transform .16s var(--out)}
+.yn[aria-checked=true]{color:#fff}
+.qrow:has([aria-checked=true]){border-color:#C9D5E3}
+.verdict svg{animation:badge .6s cubic-bezier(.34,1.56,.64,1) .1s both}
+.verdict svg path,.verdict svg circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s var(--out) .42s forwards}
+@keyframes badge{from{transform:scale(.4) rotate(-25deg);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.verdict div,.vs,.rt,.score,.meter,.chips,.eq,.seat,.src,.info,.result h3{animation:rise .5s var(--out) both}
+.verdict div{animation-delay:.12s}.vs{animation-delay:.18s}.rt,.score{animation-delay:.22s}.chips,.eq{animation-delay:.3s}.seat,.info,.result h3{animation-delay:.45s}.src{animation-delay:.55s}
+.two>div{animation:rise .5s var(--out) both}.two>div+div{animation-delay:80ms}
+.result.pop .conds li{animation:slide .45s var(--out) both}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}}
+.pts:not(:empty){animation:pop .35s var(--out)}
+.shake{animation:shake .42s var(--out)}
+@keyframes shake{20%{transform:translateX(7px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+details[open] tbody tr{animation:rise .4s var(--out) both}
+summary{transition:background-color .2s ease;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:8px;height:8px;border:solid var(--primary);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);margin-inline-end:12px;transition:transform .3s var(--out)}
+details[open] summary::before{transform:rotate(-135deg) translate(-2px,-1px)}
+@media(hover:hover) and (pointer:fine){
+  .pick:hover .art{transform:scale(1.035)}
+  .tg:hover svg{transform:translate(-3px,-3px) rotate(-8deg)}
+  .back:hover svg{transform:translateX(3px)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,58,95,.25)}.btn:hover:active{transform:scale(.98)}
+  .track:hover,.dbtn:hover,.qrow:hover,.course:hover,.field:hover{border-color:#C3CFDD}
+  summary:hover{background:var(--soft)}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}*{animation:none!important;transition-property:opacity,color,background-color,border-color!important}}
 </style>
 </head>
 <body class="at-home intro-on">
@@ -237,6 +309,7 @@ body{transition:background-color .3s ease}
     <button type="button" class="pick" data-go="gpa"><div class="art" aria-hidden="true"><i style="--i:0;height:58%"></i><i style="--i:1;height:82%"></i><i style="--i:2;height:70%"></i><i style="--i:3;height:46%"></i><i style="--i:4;height:100%"></i></div><b>معدلك</b><span>الفصلي والتراكمي بتقديرات موادك</span></button>
     <button type="button" class="pick" data-go="tahweel"><div class="art move" aria-hidden="true"><svg viewBox="0 0 132 60" fill="none"><rect x="90" y="11" width="38" height="38" rx="11" stroke="#fff" stroke-width="3" opacity=".55"/><path class="go" d="M80 30H54m9-9l-9 9 9 9" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect class="dest" x="4" y="11" width="38" height="38" rx="11" fill="#fff"/><path class="dest" d="M15 30.5l6 6 11-12" stroke="#0F766E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>التحويل</b><span>شروط تحويلك وهل تدخل المنافسة</span></button>
   </div>
+  <p class="dhikr" id="dhikr"><span>اللهم صلِّ وسلِّم على نبينا محمد</span></p>
 </section>
 <main class="card" id="calc" hidden>
   <header class="head">
@@ -293,7 +366,8 @@ body{transition:background-color .3s ease}
 
   <footer class="foot" data-f><p>الحساب استرشادي، والمعتمد هو ما يظهر في نظام الجامعة.</p></footer>
 </main>
-<div class="under" data-f><span class="sign" dir="ltr">DESIGNED BY ANAS ALZAHRANI</span><a class="tg" href="https://t.me/ia7z_1" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 2.5L1.8 9l5.7 2.2L18 2.5zM18 2.5L14.8 17l-7.3-5.8M7.5 11.2v5.6l2.8-3.3"/></svg>تواصل تلقرام</a></div>
+<button type="button" class="back2" id="back2" tabindex="-1" aria-hidden="true"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>رجوع للبداية</button>
+<div class="under" data-f><span class="sign">صمم بواسطة أنس، لا تنسونه من دعواتكم!</span><a class="tg" href="https://t.me/ia7z_1" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 2.5L1.8 9l5.7 2.2L18 2.5zM18 2.5L14.8 17l-7.3-5.8M7.5 11.2v5.6l2.8-3.3"/></svg>تواصل مع&nbsp;<bdi dir="ltr">Anas</bdi></a></div>
 <script>
 (function(){
 'use strict';
@@ -329,7 +403,13 @@ function err(k,m){$('f-'+k).classList.toggle('bad',!!m);$('m-'+k).textContent=m|
 
 /* ===== الحركة ===== */
 var calm=matchMedia('(prefers-reduced-motion:reduce)'),OUT='cubic-bezier(0.23,1,0.32,1)';
-function anim(el,from,ms){if(!calm.matches&&el.animate)el.animate([from,{}],{duration:ms,easing:OUT})}
+function anim(el,from,ms,delay){if(!calm.matches&&el.animate)el.animate([from,{}],{duration:ms,easing:OUT,delay:delay||0,fill:'backwards'})}
+/* يدخل محتوى اللوحة واحدًا بعد الثاني */
+function stagger(box,dx,start){
+  var list=[];[].forEach.call(box.children,function(c){if(c.hidden||!c.offsetParent)return;if(c.tagName==='FORM')[].forEach.call(c.children,function(x){if(!x.hidden&&x.offsetParent)list.push(x)});else list.push(c)});
+  list.slice(0,9).forEach(function(e,i){anim(e,{opacity:0,transform:'translate('+(dx||0)+'px,'+(dx?0:16)+'px)'},420,(start||0)+i*45)});
+}
+function shake(el){if(calm.matches)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 /* ينقل العناصر بسلاسة من مكانها القديم للجديد بعد أي تغيير */
 function flip(change){
   var list=function(){return all('[data-f],.course').filter(function(e){return e.offsetParent})},key=function(e){return e._r||e};
@@ -355,12 +435,24 @@ function count(el,from,to,fmt,ms){
 }
 function fill(el,p){requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.transform='translateX('+(100-p)+'%)'})})}
 
+/* ===== الذكر يتبدل كل بضع ثوانٍ ===== */
+(function(){
+  var D=['اللهم صلِّ وسلِّم على نبينا محمد','سبحان الله وبحمده، سبحان الله العظيم','لا إله إلا الله وحده لا شريك له','أستغفر الله العظيم وأتوب إليه','لا حول ولا قوة إلا بالله','الحمد لله رب العالمين','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر'];
+  var el=$('dhikr').firstChild,i=0;
+  setInterval(function(){
+    if($('home').hidden||document.hidden)return;
+    el.classList.add('out');
+    setTimeout(function(){i=(i+1)%D.length;el.textContent=D[i];el.classList.remove('out');el.classList.add('in');void el.offsetWidth;el.classList.remove('in')},calm.matches?0:450);
+  },5500);
+})();
+
 /* ===== التنقل ===== */
 var view=null,vt=null;
 function want(){var h=location.hash;return h==='#gpa'?'gpa':h==='#tahweel'||h==='#murakkaba'?'tahweel':'home'}
 function apply(k){
   var home=k==='home';view=k;
   $('home').hidden=!home;$('calc').hidden=home;document.body.classList.toggle('at-home',home);
+  if(typeof b2Check==='function')setTimeout(b2Check);
   if(home)return;
   $('tab-gpa').parentNode.classList.toggle('second',k==='tahweel');
   ['gpa','tahweel'].forEach(function(x){var on=x===k;$(x+'-p').hidden=!on;$('tab-'+x).setAttribute('aria-selected',on);$('tab-'+x).tabIndex=on?0:-1});
@@ -370,11 +462,11 @@ function render(k){
   var prev=view,root=document.documentElement;
   view=k;if(prev===null)return apply(k);
   if(prev!=='home'&&k!=='home'){
-    apply(k);anim($(k+'-p'),{opacity:0,transform:'translateX('+(k==='gpa'?16:-16)+'px)'},260);return;
+    apply(k);stagger($(k+'-p'),k==='gpa'?-18:18);return;
   }
   document.body.classList.remove('intro-on');
   var pick=k==='home'?prev:k,done=function(){
-    apply(k);scrollTo(0,0);
+    apply(k);scrollTo(0,0);if(k!=='home')stagger($(k+'-p'),0,180);
     (k==='home'?document.querySelector('[data-go='+pick+']'):$('title')).focus({preventScroll:true});
   };
   if(calm.matches||!document.startViewTransition){done();anim($(k==='home'?'home':'calc'),{opacity:0,transform:'translateY(16px)'},320);return}
@@ -387,6 +479,15 @@ function render(k){
 function go(k){render(k);location.hash=k==='home'?'':k}
 all('.pick').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
 $('back').onclick=function(){go('home')};
+$('back2').onclick=function(){go('home')};
+/* يظهر زر الرجوع لما يوصل الطالب لآخر الصفحة */
+var b2=$('back2'),b2On=false;
+function b2Check(){
+  var near=view!=='home'&&view!==null&&innerHeight+scrollY>=document.documentElement.scrollHeight-90&&document.documentElement.scrollHeight>innerHeight+200;
+  if(near===b2On)return;b2On=near;b2.classList.toggle('on',near);b2.tabIndex=near?0:-1;b2.setAttribute('aria-hidden',near?'false':'true');
+}
+addEventListener('scroll',b2Check,{passive:true});addEventListener('resize',b2Check);
+new ResizeObserver(b2Check).observe(document.body);
 ['gpa','tahweel'].forEach(function(k,i,a){
   $('tab-'+k).onclick=function(){go(k)};
   $('tab-'+k).onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();var o=a[1-i];go(o);$('tab-'+o).focus()}};
@@ -571,7 +672,7 @@ function drawMove(){
   if(live)(p.q||[]).forEach(function(t,i){
     var d=document.createElement('div');d.className='qrow';d.setAttribute('role','radiogroup');d.setAttribute('aria-labelledby','q-'+i);
     d.innerHTML='<p id="q-'+i+'">'+ASK[t][0]+'</p><div><button type="button" role="radio" class="yn">نعم</button><button type="button" role="radio" class="yn">لا</button></div>';
-    var bs=all('.yn',d),good=ASK[t][1],paint=function(){bs[0].setAttribute('aria-checked',S.ans[t]===good);bs[1].setAttribute('aria-checked',S.ans[t]===1-good)};
+    var bs=all('.yn',d),good=ASK[t][1],paint=function(){var v=S.ans[t];bs[0].parentNode.dataset.v=v===good?'y':v===1-good?'n':'';bs[0].setAttribute('aria-checked',S.ans[t]===good);bs[1].setAttribute('aria-checked',S.ans[t]===1-good)};
     bs.forEach(function(b,j){b.onclick=function(){var v=j?1-good:good;if(S.ans[t]===v)delete S.ans[t];else S.ans[t]=v;save();paint();$('result').hidden=true}});
     paint();box.appendChild(d);
   });
@@ -594,7 +695,7 @@ $('form').onsubmit=function(e){
     err(k,m);if(m)ok=false;
   });
   if(!$('w-sex').hidden&&!S.sex){$('smsg').textContent='اختر طالب أو طالبة';ok=false}
-  if(!ok){$('result').hidden=true;var bad=document.querySelector('#nums .bad')||$('w-sex');bad.scrollIntoView({block:'center'});return}
+  if(!ok){$('result').hidden=true;all('#nums .bad').forEach(shake);if(!$('w-sex').hidden&&!S.sex)shake($('w-sex'));var bad=document.querySelector('#nums .bad')||$('w-sex');bad.scrollIntoView({block:'center'});return}
 
   var L=[],add=function(s,t,x){L.push([s,t,x||''])},F=p.f&&FORM[p.f],total=null;
   if(p.src!=null)add(p.src>0?'ok':p.src<0?'no':'ask',p.src>0?'كليتك من الكليات المسموح التحويل منها':p.src<0?'كليتك ليست من الكليات المسموح التحويل منها':'كليتك غير مذكورة في شروط هذا التخصص، فاسأل العمادة');
@@ -615,7 +716,7 @@ $('form').onsubmit=function(e){
   var rank={no:0,ask:1,ok:2};L.sort(function(a,b){return rank[a[0]]-rank[b[0]]});
   var li=function(s,t,x){return '<li class="'+s+'"><svg viewBox="0 0 16 16" aria-hidden="true">'+ICON[s]+'</svg><span><span class="sr">'+{ok:'متحقق: ',no:'غير متحقق: ',ask:'تأكد منه: ',next:'مطلوب أيضًا: '}[s]+'</span>'+t+(x?'<small class="num">'+x+'</small>':'')+'</span></li>'};
   var name=COL[S.ct].no?'كلية '+COL[S.ct].n:S.major;
-  var out='<div class="verdict"><svg viewBox="0 0 16 16" aria-hidden="true">'+ICON[st]+'</svg><div><span>التحويل إلى '+name+'</span><h2>'+h+'</h2></div></div><p class="vs">'+sub+'</p>';
+  var out='<div class="verdict"><svg viewBox="0 0 16 16" aria-hidden="true">'+ICON[st].replace(/\/>/g,' pathLength="1"/>')+'</svg><div><span>التحويل إلى '+name+'</span><h2>'+h+'</h2></div></div><p class="vs">'+sub+'</p>';
   if(total!=null)out+='<div class="rt">نسبتك المركبة</div><div class="score"><b class="num" id="rScore" aria-hidden="true"></b><span class="sr">'+show(total)+'</span><span>من '+F.of+(F.of<100?'، قبل الاختبار التحريري':'')+'</span></div><div class="meter"><i id="rMeter"></i></div><div class="chips num">'+F.p.map(function(x){return '<span>'+x[1]+' <b>'+show(v[x[0]]*x[2])+'</b> من '+show(x[2]*x[3])+'</span>'}).join('')+'</div><p class="eq">'+F.t+'</p>';
   if(L.length)out+='<ul class="conds">'+L.map(function(x){return li(x[0],x[1],x[2])}).join('')+'</ul>';
   if(p.after&&p.after.length)out+='<h3>ويلزمك أيضًا</h3><ul class="conds">'+p.after.map(function(t){return li('next',t)}).join('')+'</ul>';
@@ -624,7 +725,7 @@ $('form').onsubmit=function(e){
   if(!p.never)out+='<div class="seat"><b>استيفاء الشروط ما يعني قبول التحويل</b>القبول يعتمد على المقاعد المتاحة، والمنافسة بين المتقدمين، وموافقة الكلية.</div>';
   out+='<p class="src">حسب شروط العام 1448هـ في عمادة القبول والتسجيل.<br><a target="_blank" rel="noopener" href="https://dar.ksu.edu.sa/ar/internal_transfer_terms">الشروط الرسمية</a> <a target="_blank" rel="noopener" href="https://dar.ksu.edu.sa/ar/academictable">مواعيد التقديم</a></p>';
   var r=$('result');r.innerHTML=out;r.hidden=false;r.className='result '+st;void r.offsetWidth;r.classList.add('pop');
-  all('.conds li',r).forEach(function(x,i){x.style.animationDelay=Math.min(120+i*45,600)+'ms'});
+  all('.conds li',r).forEach(function(x,i){x.style.animationDelay=Math.min(380+i*55,900)+'ms'});
   if(total!=null){count($('rScore'),0,total,show,900);fill($('rMeter'),Math.min(100,total/F.of*100))}
   r.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
 };
@@ -695,7 +796,7 @@ $('clr').onclick=function(){
 };
 $('gpa-p').addEventListener('input',function(){if(old)undoOff()});
 
-$('gtab').innerHTML=GR.map(function(g){return '<tr><td>'+g[0]+'</td><td><bdi dir="'+(g[0]==='F'?'rtl':'ltr')+'">'+g[3]+'</bdi></td><td>'+g[1].toFixed(2)+'</td><td>'+g[2]+'</td></tr>'}).join('');
+$('gtab').innerHTML=GR.map(function(g,i){return '<tr style="animation-delay:'+i*30+'ms"><td>'+g[0]+'</td><td><bdi dir="'+(g[0]==='F'?'rtl':'ltr')+'">'+g[3]+'</bdi></td><td>'+g[1].toFixed(2)+'</td><td>'+g[2]+'</td></tr>'}).join('');
 function start(d){load(d);['gpa','m','q','t','ph','pg'].forEach(function(k){$(k).value=S[k]});drawMove();drawRows();gres();render()}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return S});
