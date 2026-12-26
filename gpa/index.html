@@ -38,6 +38,7 @@
 <meta name="twitter:image" content="https://anasksu.github.io/ksu-gpa/og.png">
 <link rel="preload" href="/ksu-gpa/f/ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ksu-gpa/f/ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('ksu-lang');if(l==='en'){h.lang='en';h.dir='ltr'}}catch(e){}</script>
 <script>try{var h=document.documentElement,t=localStorage.getItem('ksu-theme');if(t==='dark'||t==='light')h.dataset.theme=t;if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){h.classList.add('dark-on');document.getElementById('tc').content='#000000'}}catch(e){}</script>
 <style>
 
@@ -424,10 +425,63 @@ body{overflow-anchor:none}
 @media(max-width:350px){.head h1{font-size:14.5px}.hb{gap:5px}.hb .back{width:40px}}
 .home .faqs .more{display:inline-block;color:var(--pt);font-weight:600;text-decoration:none;padding:4px 0}
 .how{padding:0 16px 16px;font-size:15.5px;line-height:1.85;color:var(--text)}.how p+p{margin-top:10px}
+.lang{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--muted);font:600 15px/1 var(--font);cursor:pointer;transition:opacity .15s}.lang:active{opacity:.55}
+.lang svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.lang[lang=ar] span{padding-bottom:1px}@media(max-width:350px){.lang span{display:none}}
+.site .sb{display:flex;align-items:center;gap:4px}
+.lang.back{min-height:0;justify-content:center;gap:0;margin:-2px 0 0;padding:0;color:#fff;background:rgba(255,255,255,.18)}.lang.back span{display:none}.lang.back:active{opacity:1}
+.hb{gap:6px}.hb .back{width:42px;height:42px}.head h1{font-size:clamp(14px,4.4vw,29px)}
+@media(max-width:360px){.head h1{font-size:13px;line-height:1.7}.hb .back{width:34px;height:40px}.hb{gap:4px}.top{gap:6px}}
+td:first-child{direction:inherit;white-space:nowrap}th,td{padding-inline:10px}
+/* ===== الاتجاه الإنجليزي ===== */
+[dir=ltr] .pill{inset:3px auto 3px 3px}[dir=ltr] .tabs.second .pill{transform:translate3d(100%,0,0)}
+[dir=ltr] .ink{right:auto;left:0}[dir=ltr] .tabs.second .ink{transform:translate3d(-50%,0,0)}
+[dir=ltr] .field input,[dir=ltr] th,[dir=ltr] td{text-align:left}[dir=ltr] .facts b{text-align:right}
+[dir=ltr] .meter i{transform:translateX(-100%)}[dir=ltr] .prog i{transform:translateX(-97%)}
+[dir=ltr] .course select{padding:6px 28px 6px 12px;background-position:right 11px center}
+[dir=ltr] .sel select{padding:8px 36px 8px 14px;background-position:right 14px center}
+[dir=ltr] .qrow>div::before{right:auto;left:4px}[dir=ltr] .qrow>div[data-v=n]::before{transform:translateX(100%)}
+[dir=ltr] :is(#back,.back2) svg{scale:-1 1}
+@keyframes slide2{from{opacity:0;transform:translateX(14px)}}[dir=ltr] .result.pop .conds li{animation-name:slide2}
+[dir=ltr] #gres .two{grid-template-columns:1fr 1.2fr}
+[dir=ltr] .sel select{font-size:16px;letter-spacing:-.01em}[dir=ltr] td:nth-child(2){white-space:nowrap}
+.course select[hidden]{display:none}
+.gbtn{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;touch-action:pan-y;white-space:nowrap;border:0;border-radius:var(--r);font:500 16px/1 var(--font);color:var(--ink);cursor:pointer;padding:6px 12px 6px 30px;position:relative;background:var(--soft);transition:background-color .2s ease,color .2s ease}
+.gbtn::after{content:'';position:absolute;inset-inline-end:14px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--primary);border-width:0 2px 2px 0;border-radius:1px;transform:rotate(45deg);transform-origin:65% 65%;transition:transform .32s var(--out)}.gbtn.open::after{transform:rotate(225deg)}.gbtn.set::after{border-color:#fff}
+.gbtn.set{background-color:var(--primary);color:#fff}
+[dir=ltr] .gbtn{padding:6px 28px 6px 12px}
+.gbtn b{font-weight:700}.gbtn i{font-style:normal;font-weight:500;opacity:.8}
+.gbtn.open{box-shadow:0 0 0 3px rgba(0,132,189,.22)}
+.gpop{box-sizing:border-box;display:flex;flex-direction:column;position:absolute;z-index:25;width:max-content;padding:5px;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,30,50,.16);max-height:calc(100vh - 24px);overflow:auto}
+.gpop.up{justify-content:flex-end}.gpop:not([style*=hidden]){justify-content:flex-start}
+.g1{flex:none;display:grid;grid-template-columns:28px 26px auto;align-items:center;gap:4px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:500 15.5px/1.2 var(--font);text-align:start;cursor:pointer;touch-action:manipulation;transition:background-color .16s ease,color .16s ease}
+.g1 b{font-weight:700;text-align:right}[dir=ltr] .g1 b{text-align:left}.g1 i{font-style:normal;text-align:right}.g1 span{font-size:13.5px;color:var(--muted);white-space:nowrap;padding-inline-start:4px}
+[dir=ltr] .g1 i{text-align:left}
+.g1[aria-checked=true],.g1[aria-checked=true] span{background:var(--primary);color:#fff}
+.gpop.hrs .g1{display:block;padding:0 14px}.gpop.hrs .g1 span{padding:0;font-size:15.5px;color:var(--ink)}.gpop.hrs .g1[aria-checked=true]{font-weight:600}.gpop.hrs .g1[aria-checked=true] span{color:#fff}
+@media(hover:hover) and (pointer:fine){.g1:not([aria-checked=true]):hover{background:var(--accent-soft)}}
+@media(max-width:350px){[dir=ltr] .gbtn{font-size:14.5px;gap:5px;padding:6px 24px 6px 8px}[dir=ltr] .gbtn::after{inset-inline-end:10px}}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.hrow h2{margin:0}
+.why{flex:none;width:44px;height:44px;margin:-8px 0;margin-inline-end:-7px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#F2AE00;transition:transform .16s var(--out)}.why:active{transform:scale(.9)}
+.why svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.why path:last-child{stroke-width:2.7}
+:root[data-theme=dark] .why,.dark-on .why{color:#FFC933}
+.thole{position:fixed;left:0;top:0;z-index:32;border-radius:18px;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 200vmax rgba(0,0,0,.74)}
+.touring .gpop{z-index:36}.touring .back2{visibility:hidden}.touring .toast{visibility:hidden}
+.tcard{position:fixed;left:0;top:0;z-index:34;box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:14px 16px 16px;border-radius:var(--r);background:var(--card);color:var(--ink);outline:0;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.32);transition:opacity .16s ease}
+.tcard.off{opacity:0;pointer-events:none}
+.th{display:flex;align-items:center;justify-content:space-between;min-height:26px}.th span{display:flex;gap:8px;font-size:13.5px;color:var(--muted)}.th b{font-weight:600;color:var(--pt)}.th i{font-style:normal}
+.tcard button{font-family:var(--font);border:0;cursor:pointer}
+.tx{min-height:44px;margin:-9px -10px;padding:0 10px;background:none;color:var(--muted);font-size:14px;font-weight:600}
+.tt{margin-top:6px;font-size:18px;font-weight:700;line-height:1.5}.tcard p{margin:3px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
+.tb{display:flex;gap:8px;margin-top:14px}.tn,.tk,.tp{min-height:46px;padding:0 14px;border-radius:var(--r);font-size:15.5px;font-weight:600;white-space:nowrap}
+.tn{flex:1 1 auto;background:var(--primary);color:#fff;transition:opacity .2s}.tn:disabled{opacity:.35;cursor:default}.tk{flex:1 1 auto;background:var(--accent-soft);color:var(--pt)}.tp{background:none;color:var(--muted);padding:0 8px}
+.ta{position:absolute;left:var(--ax);width:14px;height:14px;margin-left:-7px;background:var(--card);border-radius:3px;transform:rotate(45deg);display:none}
+[data-p=dn]>.ta{display:block;top:-6px}[data-p=up]>.ta{display:block;bottom:-6px}
+@media(max-width:350px){.tb{flex-wrap:wrap}.tcard p{font-size:14.5px}}
+.step>.hrow{margin-bottom:13px}
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="/ksu-gpa/" id="brand">حاسبة المعدل والتحويل</a><button type="button" class="mode" aria-label="بدّل بين الوضع الفاتح والداكن"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/ksu-gpa/" id="brand">حاسبة المعدل والتحويل</a><div class="sb"><button type="button" class="lang" lang="en" data-keep aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.4 3.7 5.3 3.7 8.6s-1.2 6.2-3.7 8.6c-2.5-2.4-3.7-5.3-3.7-8.6s1.2-6.2 3.7-8.6z"/></svg><span>English</span></button><button type="button" class="mode" aria-label="بدّل بين الوضع الفاتح والداكن"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div></div></header>
 <section class="home" id="home" hidden>
   <div class="first">
     <h1 class="ask">وش تبي تحسب؟</h1>
@@ -435,12 +489,12 @@ body{overflow-anchor:none}
       <button type="button" class="opt" data-go="gpa"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 13h16"/><path d="M16 23h.01M24 23h.01M32 23h.01M16 30h.01M24 30h.01M16 37h.01M24 37h.01M32 30v7" stroke-width="3"/></svg><b>حساب المعدل</b><span>الفصلي والتراكمي</span></button>
       <button type="button" class="opt" data-go="tahweel"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M41 16H9M17 7l-9 9 9 9"/><path d="M7 33h32M31 24l9 9-9 9"/></svg><b>شروط التحويل</b><span>ونسبتك المركبة</span></button>
     </div>
-    <p class="zikr" id="dhikr"><span>اللهم صلِّ وسلِّم على نبينا محمد</span></p>
+    <p class="zikr" id="dhikr" lang="ar" data-keep><span>اللهم صلِّ وسلِّم على نبينا محمد</span></p>
   </div>
   <details class="faqs"><summary>أسئلة شائعة</summary><div>
       <details class="q"><summary>كيف أحسب معدلي الفصلي؟</summary><p>اضرب ساعات كل مادة في نقاط تقديرها، واجمع النتائج، ثم اقسم المجموع على مجموع ساعات الفصل. الحاسبة تسوي هذا تلقائيًا بمجرد ما تختار التقديرات.</p></details>
       <details class="q"><summary>كيف يُحسب المعدل التراكمي؟</summary><p>تجمع نقاط فصولك السابقة (الساعات السابقة × معدلك التراكمي) مع نقاط هذا الفصل، وتقسمها على مجموع كل الساعات. <a class="more" href="/ksu-gpa/tarakumi/">شرح بالمثال</a></p></details>
-      <details class="q"><summary>وش سلم التقديرات في جامعة الملك سعود؟</summary><p>المعدل من ٥: ‏A+‏ = ٥، ‏A‏ = ٤٫٧٥، ‏B+‏ = ٤٫٥، ‏B‏ = ٤، ‏C+‏ = ٣٫٥، ‏C‏ = ٣، ‏D+‏ = ٢٫٥، ‏D‏ = ٢، والرسوب والحرمان = ١. <a class="more" href="/ksu-gpa/grades/">الجدول كامل</a></p></details>
+      <details class="q"><summary>وش سلم التقديرات في جامعة الملك سعود؟</summary><p>المعدل من ٥: ⁧أ+⁩ (⁦A+⁩) = ٥، ⁧أ⁩ (⁦A⁩) = ٤٫٧٥، ⁧ب+⁩ (⁦B+⁩) = ٤٫٥، ⁧ب⁩ (⁦B⁩) = ٤، ⁧ج+⁩ (⁦C+⁩) = ٣٫٥، ⁧ج⁩ (⁦C⁩) = ٣، ⁧د+⁩ (⁦D+⁩) = ٢٫٥، ⁧د⁩ (⁦D⁩) = ٢، والرسوب والحرمان = ١.  <a class="more" href="/ksu-gpa/grades/">الجدول كامل</a></p></details>
       <details class="q"><summary>كيف تنحسب النسبة المركبة في التحويل الداخلي؟</summary><p>في أغلب التخصصات: (المعدل × ١٠) + (القدرات × ٠٫٢٥) + (التحصيلي × ٠٫٢٥). وتختلف في الحقوق وعلوم الحاسب والعمارة، والحاسبة تطبّق معادلة كل تخصص. <a class="more" href="/ksu-gpa/murakkaba/">حاسبة المركبة</a></p></details>
       <details class="q"><summary>هل استيفاء الشروط يعني قبول التحويل؟</summary><p>لا. القبول يعتمد على المقاعد المتاحة والمنافسة بين المتقدمين وموافقة الكلية. الحاسبة توضح لك هل تدخل المنافسة. <a class="more" href="/ksu-gpa/tahweel/">شروط كل كلية</a></p></details>
       <details class="q"><summary>هل تحفظون بياناتي؟</summary><p>حساب المعدل يبقى في جهازك. في التحويل نسجّل الكلية الحالية والمطلوبة والتخصص والمعدل والنسبة المركبة والنتيجة، والجنس إذا طلبه التخصص، مع رقم عشوائي لمتصفحك عشان ما ينحسب الطالب مرتين. بدون اسم ولا رقم جامعي.</p></details>
@@ -451,7 +505,7 @@ body{overflow-anchor:none}
 <main class="card" id="calc">
   <header class="head">
     <div class="top"><div><h1 id="title" tabindex="-1">حساب المعدل والتحويل</h1><p class="by">جامعة الملك سعود</p></div>
-      <div class="hb"><button type="button" class="mode back" aria-label="بدّل بين الوضع الفاتح والداكن"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" class="back" id="back" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="hb"><button type="button" class="lang back" lang="en" data-keep aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.4 3.7 5.3 3.7 8.6s-1.2 6.2-3.7 8.6c-2.5-2.4-3.7-5.3-3.7-8.6s1.2-6.2 3.7-8.6z"/></svg><span>English</span></button><button type="button" class="mode back" aria-label="بدّل بين الوضع الفاتح والداكن"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button type="button" class="back" id="back" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="tabs" role="tablist" aria-label="الحاسبات">
       <span class="pill" aria-hidden="true"><span class="ink"><span>المعدل</span><span>التحويل</span></span></span>
       <button type="button" class="tab" role="tab" id="tab-gpa" aria-controls="gpa-p">المعدل</button>
@@ -581,7 +635,7 @@ function count(el,from,to,fmt,ms){
     if(p<1)el._raf=requestAnimationFrame(f);
   })(t0);
 }
-function fill(el,p){requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.transform='translateX('+(100-p)+'%)'})})}
+function fill(el,p){requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.transform='translateX('+(100-p)*G()+'%)'})})}
 
 /* ===== الذكر يتبدل كل بضع ثوانٍ ===== */
 (function(){
@@ -673,12 +727,12 @@ var pager=(function(){
     h[cur]=P[cur].offsetHeight;h[1-cur]=o.offsetHeight+s;box.style.height=h[cur]+'px';set(p);
   }
   var EASE='cubic-bezier(0.32,0.72,0,1)',run=[],goal=0;
-  function pose(q){return ['translate3d('+q*W+'px,0,0)','translate3d('+(q-1)*W+'px,0,0)','translate3d('+(-q*pw)+'px,0,0)','translate3d('+q*pw+'px,0,0)']}
+  function pose(q){var g=G();return ['translate3d('+g*q*W+'px,0,0)','translate3d('+g*(q-1)*W+'px,0,0)','translate3d('+(-g*q*pw)+'px,0,0)','translate3d('+g*q*pw+'px,0,0)']}
   function set(q){p=q;pose(q).forEach(function(t,j){E[j].style.transform=t})}
   /* يوقف الحركة مكانها بالضبط لو لمسها الإصبع */
   function hold(){
     if(!run.length)return;
-    var m=new DOMMatrix(getComputedStyle(P[0]).transform).m41/W,hh=box.offsetHeight;
+    var m=new DOMMatrix(getComputedStyle(P[0]).transform).m41/W*G(),hh=box.offsetHeight;
     run.forEach(function(x){x.onfinish=null;x.cancel()});run=[];box.style.height=hh+'px';set(m);
   }
   function close(i){
@@ -704,16 +758,16 @@ var pager=(function(){
   function grab(el,page){
     var id=null,on=false,sx=0,sy=0,base=0,tr,row=false,unit=1;
     el.addEventListener('pointerdown',function(e){
-      if(e.button||id!==null&&e.isPrimary===false||page&&(e.pointerType==='mouse'||e.clientX<20||e.target===document.activeElement||view==='home'||e.target.closest('.head,.toast')))return;
+      if(e.button||id!==null&&e.isPrimary===false||page&&(e.pointerType==='mouse'||e.clientX<20||e.target===document.activeElement||view==='home'||tour||e.target.closest('.head,.toast,.gpop')))return;
       id=e.pointerId;sx=e.clientX;sy=e.clientY;on=false;row=page&&!!e.target.closest('.course');tr=tracker();tr.add(e.timeStamp,sx);
     });
     el.addEventListener('pointermove',function(e){
       if(e.pointerId!==id)return;var dx=e.clientX-sx;tr.add(e.timeStamp,e.clientX);
       if(!on){
         if(Math.abs(dx)<(page?10:5)&&Math.abs(e.clientY-sy)<10)return;
-        if(Math.abs(e.clientY-sy)*1.2>Math.abs(dx)||row&&(dx<0||el.querySelector('.swipe.live'))){id=null;return}
+        if(Math.abs(e.clientY-sy)*1.2>Math.abs(dx)||row&&(dx*G()<0||el.querySelector('.swipe.live'))){id=null;return}
         on=true;try{el.setPointerCapture(id)}catch(_){}
-        open();hold();base=p;sx=e.clientX;dx=0;unit=page?W:-pw;
+        open();hold();base=p;sx=e.clientX;dx=0;unit=(page?W:-pw)*G();
       }
       var q=base+dx/unit;if(q<0)q*=.22;if(q>1)q=1+(q-1)*.22;set(q);
     });
@@ -778,22 +832,22 @@ function toast(text,label,fn){
 /* ===== سحب المادة لحذفها ===== */
 function swipeable(w,d,del){
   var id=null,on=false,sx=0,sy=0,x=0,base=0,W=1,tr,sp=null,skip=false;
-  function set(n){x=n;d.style.transform=n?'translate3d('+n+'px,0,0)':'';w.style.setProperty('--k',Math.min(1,Math.abs(n)/(W*.4)));w.dataset.d=n>0?'r':'l'}
+  function set(n){x=n;d.style.transform=n?'translate3d('+n+'px,0,0)':'';w.style.setProperty('--k',Math.min(1,Math.abs(n)/(W*.4)));w.dataset.d=n*G()>0?'r':'l'}
   d.addEventListener('pointerdown',function(e){
-    if(e.button||(e.pointerType==='mouse'&&e.target.closest('input,select,button')))return;
+    if(e.button||tour||(e.pointerType==='mouse'&&e.target.closest('input,select,button')))return;
     id=e.pointerId;sx=e.clientX;sy=e.clientY;W=d.offsetWidth;tr=tracker();tr.add(e.timeStamp,sx);on=false;
     if(sp){x=sp.stop().x;sp=null;begin(e)}
   });
   function begin(e){on=true;base=x;sx=e.clientX;try{d.setPointerCapture(id)}catch(_){}w.classList.add('live');var a=document.activeElement;if(a&&d.contains(a))a.blur()}
   d.addEventListener('pointermove',function(e){
     if(e.pointerId!==id)return;var mx=e.clientX-sx;tr.add(e.timeStamp,e.clientX);
-    if(!on){if(Math.abs(mx)<8)return;if(mx>0||Math.abs(e.clientY-sy)>Math.abs(mx)){id=null;return}begin(e);mx=0}
-    set(base+mx>0?(base+mx)*.15:base+mx);
+    if(!on){if(Math.abs(mx)<8)return;if(mx*G()>0||Math.abs(e.clientY-sy)>Math.abs(mx)){id=null;return}begin(e);mx=0}
+    set((base+mx)*G()>0?(base+mx)*.15:base+mx);
   });
   function end(e){
     if(e.pointerId!==id)return;id=null;if(!on)return;on=false;skip=true;setTimeout(function(){skip=false});
     var v=e.type==='pointercancel'?0:tr.v(e.timeStamp),land=x+v*.099;
-    if(land<-W*.4&&x<0&&v<=0){
+    if(land*G()<-W*.4&&x*G()<0&&v*G()<=0){
       sp=spring({from:x,to:(x>0?1:-1)*(W+30),v:v,r:.3,e:6,step:set,done:del});
     }else sp=spring({from:x,to:0,v:v,r:.35,z:.8,step:set,done:function(){sp=null;w.classList.remove('live')}});
   }
@@ -884,7 +938,7 @@ function wizBar(){
   if(step===2){var f=['gpa','m','q','t'].filter(function(k){return shown($('f-'+k))}),sx=shown($('w-sex'));a=[f.filter(function(k){return $(k).value.trim()}).length+(sx&&S.sex?1:0),f.length+(sx?1:0)]}
   if(step===3){var q=(plan()||{}).q||[];a=[q.filter(function(t){return S.ans[t]!=null}).length,q.length]}
   var v=step>3?1:Math.max(.03,(step-1+a[0]/(a[1]||1))/3);
-  $('prog').firstChild.style.transform='translateX('+(1-v)*100+'%)';$('prog').setAttribute('aria-valuenow',Math.round(v*100));
+  $('prog').firstChild.style.transform='translateX('+(1-v)*100*G()+'%)';$('prog').setAttribute('aria-valuenow',Math.round(v*100));
 }
 function wizPaint(){
   all('.step').forEach(function(e){e.hidden=+e.dataset.s!==step});
@@ -897,7 +951,7 @@ function wiz(n){
   step=n;wizPaint();scrollTo(0,0);
   if(calm.matches||!box.animate||$('tahweel-p').hidden)return;
   var el=n>3?$('result'):document.querySelector('.step[data-s="'+n+'"]'),h1=box.offsetHeight;
-  el.animate([{opacity:0,transform:'translateX('+(back?22:-22)+'px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(0.22,1,0.36,1)'});
+  el.animate([{opacity:0,transform:'translateX('+(back?22:-22)*G()+'px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(0.22,1,0.36,1)'});
   if(Math.abs(h0-h1)>1&&!box.classList.contains('live')){box.style.overflow='clip';box.animate([{height:h0+'px'},{height:h1+'px'}],{duration:320,easing:'cubic-bezier(0.32,0.72,0,1)'}).onfinish=function(){box.style.overflow=''}}
 }
 $('prev').onclick=function(){wiz(prevStep())};
@@ -905,36 +959,247 @@ $('prev').onclick=function(){wiz(prevStep())};
 
 addEventListener("keydown",function(e){if(e.key==="Tab"||/^Arrow/.test(e.key))document.documentElement.classList.add("kb")});addEventListener("pointerdown",function(){document.documentElement.classList.remove("kb")});
 function hrs(n){n%=100;return n>=3&&n<=10?' ساعات، ':' ساعة، '}
-/* ===== الأرقام تظهر عربية في كل الموقع، والإدخال يقبل العربي والإنجليزي ===== */
-function ar(s){return String(s).replace(/(\d)\.(?=\d)/g,'$1٫').replace(/\d/g,function(d){return String.fromCharCode(1632+ +d)})}
+/* ===== اللغة: النص الأصلي عربي، والإنجليزي يُستبدل وقت العرض. الاختيار ينحفظ في الجهاز ===== */
+var EN={"حاسبة المعدل والتحويل":"GPA & Transfer Calculator","بدّل بين الوضع الفاتح والداكن":"Switch between light and dark mode","وش تبي تحسب؟":"What do you want to calculate?","حساب المعدل":"GPA","الفصلي والتراكمي":"Semester and cumulative","شروط التحويل":"Transfer","ونسبتك المركبة":"Requirements and score","أسئلة شائعة":"FAQ","كيف أحسب معدلي الفصلي؟":"How do I calculate my semester GPA?","اضرب ساعات كل مادة في نقاط تقديرها، واجمع النتائج، ثم اقسم المجموع على مجموع ساعات الفصل. الحاسبة تسوي هذا تلقائيًا بمجرد ما تختار التقديرات.":"Multiply each course's credit hours by its grade points, add up the results, then divide by the semester's total hours. The calculator does this for you as soon as you pick your grades.","كيف يُحسب المعدل التراكمي؟":"How is the cumulative GPA calculated?","تجمع نقاط فصولك السابقة (الساعات السابقة × معدلك التراكمي) مع نقاط هذا الفصل، وتقسمها على مجموع كل الساعات.":"Add the points from your previous semesters (previous hours × cumulative GPA) to this semester's points, then divide by your total hours.","شرح بالمثال":"Worked example (in Arabic)","الجدول كامل":"Full table (in Arabic)","حاسبة المركبة":"How each formula works (in Arabic)","شروط كل كلية":"Requirements by college (in Arabic)","وش سلم التقديرات في جامعة الملك سعود؟":"What is the grading scale at King Saud University?","كيف تنحسب النسبة المركبة في التحويل الداخلي؟":"How is the composite score calculated for internal transfer?","في أغلب التخصصات: (المعدل × 10) + (القدرات × 0.25) + (التحصيلي × 0.25). وتختلف في الحقوق وعلوم الحاسب والعمارة، والحاسبة تطبّق معادلة كل تخصص.":"For most majors: (GPA × 10) + (Qudurat × 0.25) + (Tahsili × 0.25). Law, computer science and architecture use different formulas, and the calculator applies the right one for each major.","هل استيفاء الشروط يعني قبول التحويل؟":"Does meeting the requirements mean my transfer is accepted?","لا. القبول يعتمد على المقاعد المتاحة والمنافسة بين المتقدمين وموافقة الكلية. الحاسبة توضح لك هل تدخل المنافسة.":"No. Acceptance depends on available seats, competition between applicants and the college's approval. The calculator shows whether you qualify to compete.","هل تحفظون بياناتي؟":"Do you store my data?","حساب المعدل يبقى في جهازك. في التحويل نسجّل الكلية الحالية والمطلوبة والتخصص والمعدل والنسبة المركبة والنتيجة، والجنس إذا طلبه التخصص، مع رقم عشوائي لمتصفحك عشان ما ينحسب الطالب مرتين. بدون اسم ولا رقم جامعي.":"Your GPA calculation stays on your device. For transfers, we record your current and target college, major, GPA, composite score and result, plus your gender if the major asks for it, with a random number for your browser so no student is counted twice. No name or student ID.","هل الموقع رسمي؟":"Is this an official website?","لا، هو مبادرة طلابية غير رسمية. المعتمد دائمًا هو نظام الجامعة وعمادة شؤون القبول والتسجيل.":"No, it is an unofficial student initiative. The university's system and the Deanship of Admission and Registration Affairs always have the final word.","حساب المعدل والتحويل":"GPA & Transfer","جامعة الملك سعود":"King Saud University","رجوع":"Back","الحاسبات":"Calculators","المعدل":"GPA","التحويل":"Transfer","اكتمال الخطوات":"Progress","وين تبي تحول؟":"Where do you want to transfer?","كليتك الحالية":"Your current college","الكلية اللي تبي تحول لها":"College you want to join","التخصص المطلوب":"Major you want","لو كنت في السنة الأولى المشتركة، فالتحويل بين المسارات له":"If you are in the Common First Year, switching between tracks has","شروط مختلفة":"different requirements","درجاتك":"Your scores","الشروط تختلف بين الطلاب والطالبات":"Requirements differ for male and female students","طالب":"Male","طالبة":"Female","معدلك التراكمي":"Your cumulative GPA","معدلك في الرياضيات والإحصاء والفيزياء":"Your GPA in math, statistics and physics","درجة القدرات":"Qudurat score","درجة التحصيلي":"Tahsili score","جاوب على الشروط":"Answer the requirements","إذا ما كنت متأكدًا من جواب، اتركه فاضي.":"If you are not sure about an answer, leave it blank.","السابق":"Previous","التالي":"Next","شيّك على تحويلي":"Check my transfer","معدلك قبل هذا الفصل":"Your GPA before this semester","اتركه فاضي إذا هذا أول فصل لك.":"Leave it blank if this is your first semester.","الساعات السابقة":"Previous hours","المعدل التراكمي":"Cumulative GPA","مواد هذا الفصل":"This semester's courses","حدد ساعات كل مادة وتقديرها، والنقاط تطلع جنبها.":"Set the hours and grade for each course, and its points appear next to it.","أضف مادة":"Add course","جدول التقديرات":"Grading table","الرمز":"Symbol","الدرجة":"Mark","النقاط":"Points","التقدير":"Grade","الحساب استرشادي، والمعتمد هو ما يظهر في نظام الجامعة.":"This is an estimate. The university's system has the final word.","روابط رسمية":"Official links","شروط التحويل الرسمية":"Official transfer rules","مواعيد التقديم":"Application dates","ما نجمع أي معلومات تعرّف بك":"We never collect anything that identifies you","من تطوير":"Developed by","أنس، تواصل معه في تلقرام":"Anas, message him on Telegram","أنس":"Anas","مبادرة طلابية غير رسمية":"Unofficial student initiative","رجوع للبداية":"Back to start","احذف":"Delete","امسح الكل":"Clear all","تأكيد المسح":"Confirm clear","تراجع عن المسح":"Undo clear","تراجع":"Undo","انحذفت المادة":"Course deleted","ما قدرنا نجهز الصورة":"The image could not be created","انحفظت الصورة":"Image saved","معدلي التراكمي":"My cumulative GPA","معدلي الفصلي":"My semester GPA","الفصلي":"Semester","الساعات":"Hours","التحويل إلى":"Transfer to","نسبتي المركبة":"My composite score","حاسبة المعدل: حساب معدل جامعة الملك سعود من 5":"KSU GPA Calculator: King Saud University GPA out of 5","شروط التحويل الداخلي والنسبة المركبة | جامعة الملك سعود":"Internal Transfer Requirements | King Saud University","حساب المعدل والمركبة جامعة الملك سعود وشروط التحويل 1448":"KSU GPA & Transfer Calculator | King Saud University","اختر كليتك":"Choose your college","اختر الكلية":"Choose a college","اختر التخصص":"Choose a major","الكليات الصحية":"Health Colleges","الكليات العلمية":"Science Colleges","كلية إدارة الأعمال":"College of Business Administration","الكليات الإنسانية":"Humanities Colleges","فرع المزاحمية":"Colleges of Muzahimya Branch","نعم":"Yes","لا":"No","اكتب معدلك":"Enter your GPA","المعدل بين 0 و 5":"GPA must be between 0 and 5","القدرات بين 0 و 100":"Qudurat must be between 0 and 100","التحصيلي بين 0 و 100":"Tahsili must be between 0 and 100","اختر طالب أو طالبة":"Choose male or female","اكتب عدد ساعات صحيح":"Enter a valid number of hours","اكتب ساعاتك السابقة":"Enter your previous hours","اكتب معدلك السابق":"Enter your previous GPA","اختر تقديرات موادك":"Choose your course grades","ويطلع معدلك الفصلي والتراكمي مباشرة.":"Your semester and cumulative GPA appear right away.","المعدل الفصلي":"Semester GPA","أكمل بيانات معدلك السابق":"Complete your previous GPA","ساعات الفصل ونقاطه":"Semester total","المجموع التراكمي":"Cumulative total","تغيّر التراكمي":"Cumulative change","بدون تغيير":"No change","مرتبة الشرف":"Honors","الأولى، إذا انطبقت بقية الشروط":"First Honors, if you meet the other conditions","الثانية، إذا انطبقت بقية الشروط":"Second Honors, if you meet the other conditions","احفظ النتيجة صورة":"Save result as image","عدّل إجاباتك":"Edit your answers","ممتاز مرتفع":"Exceptional","ممتاز":"Excellent","جيد جدًا مرتفع":"Superior","جيد جدًا":"Very Good","جيد مرتفع":"Above Average","جيد":"Good","مقبول مرتفع":"High Pass","مقبول":"Pass","راسب":"Fail","محروم":"Denied","أقل من 60":"Below 60","أقل من 2، إنذار أكاديمي":"Below 2, academic warning","كليتك من الكليات المسموح التحويل منها":"Your college is one of those you can transfer from","كليتك ليست من الكليات المسموح التحويل منها":"Your college is not one of those you can transfer from","كليتك غير مذكورة في شروط هذا التخصص، فاسأل العمادة":"Your college is not mentioned in this major's requirements, so ask the Deanship","البرنامج للطالبات":"This program is for female students","أكمل الدرجات الناقصة حتى تنحسب نسبتك المركبة":"Fill in the missing scores to calculate your composite score","التحويل غير متاح":"Transfer is not available","ما فيه شروط منشورة لهذا التحويل":"No requirements are published for this transfer","تقدر تقدّم على التحويل":"You can apply to transfer","ما تنطبق عليك كل الشروط":"You do not meet all the requirements","باقي شروط تتأكد منها":"Some requirements still need checking","تنطبق عليك الشروط، وتدخل المنافسة":"You meet the requirements and can compete","متحقق:":"Met:","غير متحقق:":"Not met:","تأكد منه:":"Check this:","مطلوب أيضًا:":"Also required:","نسبتك المركبة":"Your composite score","ويلزمك أيضًا":"You will also need","استيفاء الشروط ما يعني قبول التحويل":"Meeting the requirements does not mean acceptance","القبول يعتمد على المقاعد المتاحة، والمنافسة بين المتقدمين، وموافقة الكلية.":"Acceptance depends on available seats, competition between applicants and the college's approval.","كلية الأمير سلطان للخدمات الطبية الطارئة":"Prince Sultan Bin Abdulaziz College for Emergency Medical Services","الصيدلة":"Doctor of Pharmacy","العلوم الطبية التطبيقية":"Applied Medical Sciences","التمريض":"Nursing","الطب":"Medicine","طب الأسنان":"Dentistry","الهندسة":"Engineering","علوم الحاسب والمعلومات":"Computer and Information Sciences","العمارة والتخطيط":"Architecture and Planning","العلوم":"Sciences","علوم الأغذية والزراعة":"Food and Agricultural Sciences","إدارة الأعمال":"Business Administration","العلوم الإنسانية والاجتماعية":"Humanities and Social Sciences","التربية":"Education","الحقوق والعلوم السياسية":"Law and Political Science","اللغات وعلومها":"Language Sciences","السياحة والآثار":"Tourism and Archaeology","علوم الرياضة والنشاط البدني":"Sport Sciences and Physical Activity","الفنون":"Arts","الهندسة التطبيقية (المزاحمية)":"College of Applied Engineering (Muzahimya)","علوم الحاسب والمعلومات التطبيقية (المزاحمية)":"College of Applied Computer Science (Muzahimya)","إدارة الأعمال التطبيقية (المزاحمية)":"College of Applied Business Administration (Muzahimya)","البصريات":"Optometry Doctor","التثقيف الصحي":"Community Health Sciences - Health Education","التغذية الإكلينيكية":"Clinical Nutrition","التكنولوجيا الطبية الحيوية":"Biomedical Technology","العلاج التنفسي":"Respiratory Therapy","العلاج الوظيفي":"Occupational Therapy","العلوم الإشعاعية":"Radiological Sciences","رعاية الأسنان":"Dental Hygiene","علاج أمراض النطق والسمع":"Rehabilitation Speech-Hearing","علوم المختبرات الإكلينيكية":"Clinical Laboratory Sciences","الخدمات الطبية الطارئة":"Science in Emergency Medical Services","القبالة":"Science in Midwifery","الهندسة الصناعية":"Industrial Engineering","الهندسة الكهربائية":"Electrical Engineering","الهندسة الكيميائية":"Chemical Engineering","الهندسة المدنية":"Civil Engineering","الهندسة المساحية":"Surveying Engineering","الهندسة الميكانيكية":"Mechanical Engineering","هندسة البترول والغاز الطبيعي":"Petroleum and Natural Gas Engineering","علوم الحاسب":"Computer Science","نظم المعلومات":"Information Systems","هندسة البرمجيات":"Software Engineering","هندسة الحاسب":"Computer Engineering","تقنية المعلومات":"Information Technology","العمارة وعلوم البناء":"Architecture and Building Science","التخطيط العمراني":"Urban Planning","الإحصاء":"Statistics","بحوث العمليات":"Operations Research","الأحياء الدقيقة":"Microbiology","الكيمياء الحيوية":"Biochemistry","النبات":"Botany","علم الحيوان":"Zoology","الجيولوجيا":"Geology","الجيوفيزياء":"Geophysics","الكيمياء":"Chemistry","الفيزياء":"Physics","الرياضيات":"Mathematics","الرياضيات الاكتوارية والمالية":"Actuarial and Financial Mathematics","الإنتاج النباتي":"Plant Production","الإنتاج الحيواني":"Animal Production","وقاية النبات":"Plant Protection","علوم الأغذية والتغذية":"Food Science and Human Nutrition","الاقتصاد التطبيقي":"Applied Economics","الهندسة الزراعية":"Agricultural Engineering","المحاسبة":"Accounting","المالية":"Finance","التسويق":"Marketing","الاقتصاد":"Economics","الإدارة":"Management","نظم المعلومات الإدارية":"Management Information Systems","الإعلام":"Mass Communication","الدراسات الاجتماعية":"Social Studies","علم المعلومات":"Information Science","التاريخ":"History","الجغرافيا":"Geography","الشريعة":"Sharia","الأخصائي النفسي":"Psychologist","تعليم ما قبل المرحلة الابتدائية":"Pre-Primary Education","الدراسات القرآنية":"Quranic Studies","الحقوق":"Laws (LLB)","العلوم السياسية":"Political Sciences","اللغة الإنجليزية والترجمة":"English Language and Translation","اللغة الإنجليزية وآدابها":"English Language and Literature","اللغة الفرنسية والترجمة":"French Language and Translation","اللغة الألمانية والترجمة":"German Language and Translation","اللغة العبرية والترجمة":"Hebrew Language and Translation","اللغة الروسية والترجمة":"Russian Language and Translation","اللغة التركية والترجمة":"Turkish Language and Translation","اللغة الفارسية والترجمة":"Persian Language and Translation","اللغة الإسبانية والترجمة":"Spanish Language and Translation","اللغة اليابانية والترجمة":"Japanese Language and Translation","اللغة الصينية والترجمة":"Chinese Language and Translation","الإدارة السياحية والفندقية":"Tourism and Hotel Management","إدارة موارد التراث والإرشاد السياحي":"Heritage Resources Management and Tour Guidance","الآثار":"Archaeology","الإدارة الرياضية والترويحية":"Sports Management and Recreation","الميكانيكا الحيوية والسلوك الحركي":"Biomechanics and Motor Behavior","فسيولوجيا الجهد البدني":"Exercise Physiology","الفنون السينمائية":"Cinematic Arts","المسرح":"Arts in Theater","الفنون البصرية":"Visual Arts","التصميم الجرافيكي":"Graphic Design","الهندسة التطبيقية":"Applied Engineering","علوم الحاسب والمعلومات التطبيقية":"Applied Computer Science","إدارة الأعمال التطبيقية":"Applied Business Administration","اللغة العربية ما لها شروط منشورة في صفحة العمادة، فاسأل القسم.":"Arabic Language has no published requirements on the Deanship's page, so ask the department.","اجتياز المقابلة الشخصية":"Pass the personal interview","للقادمين من الكليات العلمية: اجتياز اختبارات المفاضلة":"From science colleges: pass the selection tests","استيفاء شرط اللياقة الصحية للبرنامج":"Meet the program's health fitness requirement","دخول اختبار القبول التحريري، وله 25 درجة من المركبة":"Sit the written admission test, worth 25 points of the composite score","اجتياز الاختبار التحريري للقسم":"Pass the department's written test","سلامة السمع والبصر والنطق":"Sound hearing, sight and speech","اجتياز الفحص الطبي":"Pass the medical check","اجتياز اختبار عملي":"Pass a practical test","اجتياز اختبار التخصص":"Pass the major's test","تقديم ملف أعمال (Portfolio)":"Submit a portfolio","التقديم مرة واحدة سنويًا، في الفصل الثاني.":"Applications open once a year, in the second semester.","التقديم مرة واحدة سنويًا: الطلاب في الفصل الأول، والطالبات في الفصل الثاني.":"Applications open once a year: male students in the first semester, female students in the second.","المفاضلة حسب المعدل التراكمي والطاقة الاستيعابية للبرنامج.":"Selection is by cumulative GPA and program capacity.","المفاضلة: 85% للمعدل التراكمي، و15% لعدد الوحدات المجتازة في برنامجك الحالي.":"Selection: 85% cumulative GPA and 15% units passed in your current program.","إذا كان تحويلك بين برامج نفس القسم فالحد الأدنى 2.50.":"If you are moving between programs in the same department, the minimum is 2.50.","إذا كان تحويلك بين برامج نفس القسم فالحد الأدنى 3.75.":"If you are moving between programs in the same department, the minimum is 3.75.","كلية الصيدلة":"College of Pharmacy","معدلك السابق":"Your previous GPA","النتيجة":"Result","وجهتك":"Your destination","الشروط":"Requirements","إنهاء":"End","تمام":"Got it","خلصت":"I'm done","أول فصل لي":"My first semester","اشرح لي بالخطوات":"Show me step by step","مجموع ساعاتك اللي دخلت في معدلك قبل هذا الفصل. تلقاها في سجلك الأكاديمي.":"The total hours counted in your GPA before this semester. You can find them in your academic record.","اكتب معدلك التراكمي":"Enter your cumulative GPA","معدلك من 5 قبل هذا الفصل، مثل ما هو في سجلك.":"Your GPA out of 5 before this semester, as shown in your record.","اكتب اسم المادة":"Enter the course name","الاسم اختياري، يساعدك تفرّق بين موادك. تقدر تتركه فاضي.":"The name is optional and helps you tell your courses apart. You can leave it blank.","اختر ساعات المادة":"Choose the course hours","اضغط الخانة واختر عدد الساعات المعتمدة، وتلقاها في جدولك. إذا كانت 3 ساعات، اضغط التالي.":"Tap the box and choose the credit hours, which are in your schedule. If it is 3 hours, tap Next.","اختر تقديرك":"Choose your grade","اختر الرمز اللي حصلت عليه أو تتوقعه. نقاط المادة = الساعات × نقاط التقدير.":"Choose the grade you got or expect. Course points = hours × grade points.","عندك مادة ثانية؟":"Do you have another course?","أضف كل مواد الفصل عشان يطلع معدلك صحيح. وإذا خلصت، شوف النتيجة.":"Add all of this semester's courses to get the right GPA. When you are done, see the result.","هذا معدلك":"This is your GPA","الفصلي = مجموع نقاط موادك ÷ ساعات الفصل. والتراكمي يحسب معها فصولك السابقة. غيّر أي تقدير ويتحدث المعدل مباشرة.":"Semester GPA = total course points ÷ semester hours. The cumulative GPA also counts your previous semesters. Change any grade and it updates right away.","اختر كليتك الحالية":"Choose your current college","الكلية اللي أنت مسجل فيها الآن. بعض التخصصات ما تقبل إلا من كليات محددة.":"The college you are enrolled in now. Some majors only accept students from certain colleges.","اختر الكلية اللي تبيها":"Choose the college you want","الكلية اللي ناوي تحوّل لها.":"The college you plan to transfer to.","كل تخصص له شروط ومعدل مختلف.":"Each major has its own requirements and minimum GPA.","معدلك الحالي من 5. هو أول شرط، ويدخل في نسبتك المركبة.":"Your current GPA out of 5. It is a main requirement and counts in your composite score.","اكتب معدلك في الرياضيات والإحصاء والفيزياء":"Enter your math, statistics and physics GPA","احسب معدل هذي المقررات بس، من صفحة المعدل.":"Calculate the GPA of these courses only, using the GPA page.","اكتب درجة القدرات":"Enter your Qudurat score","درجتك من 100 في اختبار القدرات العامة.":"Your score out of 100 in the General Aptitude Test.","اكتب درجة التحصيلي":"Enter your Tahsili score","درجتك من 100 في الاختبار التحصيلي.":"Your score out of 100 in the achievement test.","طالب أو طالبة؟":"Male or female student?","هذا التخصص شروطه تختلف بينهم.":"This major has different requirements for each.","جاوب على الشرط":"Answer the requirement","إذا ما كنت متأكدًا، اضغط التالي بدون جواب.":"If you are not sure, tap Next without answering.","هذي نتيجتك":"This is your result","تقول لك هل تنطبق عليك شروط التخصص، ولا باقي شيء تتأكد منه.":"It tells you whether you meet the major's requirements or still have something to check.","تنحسب من معدلك ودرجاتك، ويتنافس عليها المتقدمون. كل ما كانت أعلى، فرصتك أفضل.":"It is calculated from your GPA and scores, and applicants compete on it. The higher it is, the better your chances.","تفاصيل الشروط":"Requirement details","الصح: شرط متحقق. الخطأ: شرط غير متحقق. وعلامة الاستفهام: شرط تتأكد منه بنفسك.":"Check mark: requirement met. Cross: not met. Question mark: check it yourself.","انتبه لهذي":"Keep this in mind","الحاسبة تقول لك هل تقدر تنافس، والقبول قرار الكلية.":"The calculator tells you whether you can compete. Acceptance is the college's decision.","اضغط شيّك على تحويلي":"Tap Check my transfer","خلصت كل البيانات. اضغط الزر وتطلع نتيجتك.":"You have entered everything. Tap the button to see your result.","اجتزت جميع مقررات السنة الأولى في برنامجك الحالي":"You passed all first-year courses in your current program","هل اجتزت جميع مقررات السنة الأولى في برنامجك الحالي؟":"Have you passed all first-year courses in your current program?","ما رسبت في أي مقرر":"You have not failed any course","هل سبق أن رسبت في أي مقرر؟":"Have you ever failed a course?","أنهيت فصلًا دراسيًا واحدًا على الأقل بعد مقررات السنة الأولى":"You completed at least one semester after the first-year courses","هل أنهيت فصلًا دراسيًا واحدًا على الأقل بعد مقررات السنة الأولى؟":"Have you completed at least one semester after the first-year courses?","أنهيت فصلًا بعد السنة الأولى، بما لا يقل عن 12 وحدة":"You completed a semester after the first year with at least 12 units","هل أنهيت فصلًا بعد السنة الأولى، وفيه 12 وحدة أو أكثر؟":"Have you completed a semester after the first year with 12 units or more?","مسار ثانويتك متوافق مع شروط القبول في التخصص المطلوب":"Your high school track matches the major's admission requirements","هل مسار ثانويتك متوافق مع شروط القبول في التخصص المطلوب؟":"Does your high school track match the major's admission requirements?","أمضيت فصلًا دراسيًا على الأقل في برنامجك الحالي ونزل لك معدل":"You spent at least one semester in your current program and have a GPA","هل أمضيت فصلًا دراسيًا على الأقل في برنامجك الحالي ونزل لك معدل؟":"Have you spent at least one semester in your current program and received a GPA?","ما أنهيت أربعة فصول دراسية منذ دخولك الجامعة (الاعتذار محسوب، والتأجيل لا)":"You have not completed four semesters since joining the university (withdrawn semesters count, deferred ones do not)","هل أنهيت أربعة فصول دراسية أو أكثر منذ دخولك الجامعة؟ (الاعتذار محسوب، والتأجيل لا)":"Have you completed four or more semesters since joining the university? (Withdrawn semesters count, deferred ones do not)","ما سبق أن حوّلت بين الكليات مرتين":"You have not already transferred between colleges twice","هل سبق أن حوّلت بين الكليات مرتين؟":"Have you already transferred between colleges twice?","أنهيت جميع مقررات السنة الأولى للكليات الصحية":"You completed all first-year courses for health colleges","هل أنهيت جميع مقررات السنة الأولى للكليات الصحية؟":"Have you completed all first-year courses for health colleges?","أنهيت فصلين على الأقل في برنامجك بكامل مقررات الخطة، بدون اعتذار عن أي مقرر":"You completed at least two semesters in your program with the full study plan and no withdrawn courses","هل أنهيت فصلين على الأقل في برنامجك بكامل مقررات الخطة، بدون اعتذار عن أي مقرر؟":"Have you completed at least two semesters in your program with the full study plan and no withdrawn courses?","قُبلت مباشرة في أحد برامج الكلية":"You were admitted directly to one of the college's programs","هل قُبلت مباشرة في أحد برامج الكلية؟":"Were you admitted directly to one of the college's programs?","أنهيت ثلاثة فصول في البرنامج المقبول فيه":"You completed three semesters in the program you were admitted to","هل أنهيت ثلاثة فصول في البرنامج المقبول فيه؟":"Have you completed three semesters in the program you were admitted to?","درست بعد السنة الأولى 12 وحدة على الأقل، غير متطلبات الجامعة (سلم وعرب والمقررات الحرة)":"You studied at least 12 units after the first year, not counting university requirements (Islamic studies, Arabic and free courses)","هل درست بعد السنة الأولى 12 وحدة على الأقل، غير متطلبات الجامعة (سلم وعرب والمقررات الحرة)؟":"Have you studied at least 12 units after the first year, not counting university requirements (Islamic studies, Arabic and free courses)?","ما مضى على دراستك في الجامعة أكثر من خمسة فصول":"You have not been at the university for more than five semesters","هل مضى على دراستك في الجامعة أكثر من خمسة فصول؟":"Have you been at the university for more than five semesters?","أنهيت جميع مقررات المستوى الثالث في برنامجك":"You completed all level-three courses in your program","هل أنهيت جميع مقررات المستوى الثالث في برنامجك؟":"Have you completed all level-three courses in your program?","درجتك ما تقل عن (ب) في كل مقررات الرياضيات والإحصاء والفيزياء":"Your grade is at least (B) in every math, statistics and physics course","هل درجتك (ب) أو أعلى في كل مقررات الرياضيات والإحصاء والفيزياء؟":"Is your grade (B) or higher in every math, statistics and physics course?","ما سبق لك التحويل بين برامج الكلية أو من خارجها":"You have not transferred before, between the college's programs or from outside it","هل سبق لك التحويل بين برامج الكلية أو من خارجها؟":"Have you transferred before, between the college's programs or from outside it?","أنهيت فصلًا في برنامجك بعد السنة الأولى، بما لا يقل عن 15 وحدة":"You completed a semester in your program after the first year with at least 15 units","هل أنهيت فصلًا في برنامجك بعد السنة الأولى، ومجموعه 15 وحدة أو أكثر؟":"Have you completed a semester in your program after the first year with 15 units or more?","اجتزت 111 عال (برمجة حاسبات 1) و151 ريض (الرياضيات المتقطعة)":"You passed CSC 111 (Computer Programming 1) and MATH 151 (Discrete Mathematics)","هل اجتزت 111 عال (برمجة حاسبات 1) و151 ريض (الرياضيات المتقطعة)؟":"Have you passed CSC 111 (Computer Programming 1) and MATH 151 (Discrete Mathematics)?","تقديرك ما يقل عن (ج) في 101 ريض و101 احص":"Your grade is at least (C) in MATH 101 and STAT 101","هل تقديرك (ج) أو أعلى في 101 ريض و101 احص؟":"Is your grade (C) or higher in MATH 101 and STAT 101?","تقديرك ما يقل عن (د+) في 101 كيم":"Your grade is at least (D+) in CHEM 101","هل تقديرك (د+) أو أعلى في 101 كيم؟":"Is your grade (D+) or higher in CHEM 101?","معدلك في مقررات الرياضيات والفيزياء ما يقل عن تقدير (ب)":"Your GPA in math and physics courses is at least a (B)","هل معدلك في مقررات الرياضيات والفيزياء بتقدير (ب) أو أعلى؟":"Is your GPA in math and physics courses a (B) or higher?","تقديرك ما يقل عن (ج) في جميع مقررات الرياضيات، بدون رسوب":"Your grade is at least (C) in all math courses, with no fails","هل تقديرك (ج) أو أعلى في جميع مقررات الرياضيات، بدون رسوب؟":"Is your grade (C) or higher in all math courses, with no fails?","تقديرك ما يقل عن (ب+) في جميع مقررات الرياضيات، بدون رسوب":"Your grade is at least (B+) in all math courses, with no fails","هل تقديرك (ب+) أو أعلى في جميع مقررات الرياضيات، بدون رسوب؟":"Is your grade (B+) or higher in all math courses, with no fails?","تقديرك ما يقل عن (ب+) في جميع مقررات الرياضيات والإحصاء، بدون رسوب":"Your grade is at least (B+) in all math and statistics courses, with no fails","هل تقديرك (ب+) أو أعلى في جميع مقررات الرياضيات والإحصاء، بدون رسوب؟":"Is your grade (B+) or higher in all math and statistics courses, with no fails?","درست مقرر رياضيات واحدًا على الأقل بعد السنة الأولى بتقدير (ب+) أو أعلى":"You took at least one math course after the first year with a (B+) or higher","هل درست مقرر رياضيات واحدًا على الأقل بعد السنة الأولى بتقدير (ب+) أو أعلى؟":"Have you taken at least one math course after the first year with a (B+) or higher?","ما اجتزت أكثر من 18 وحدة من وحدات برنامجك":"You have not passed more than 18 of your program's units","هل اجتزت أكثر من 18 وحدة من وحدات برنامجك؟":"Have you passed more than 18 of your program's units?","تقديرك ما يقل عن (ج) في 101 ريض":"Your grade is at least (C) in MATH 101","هل تقديرك (ج) أو أعلى في 101 ريض؟":"Is your grade (C) or higher in MATH 101?","أنهيت فصلًا على الأقل في برنامجك، وأكملت 12 وحدة أو أكثر":"You completed at least one semester in your program and 12 units or more","هل أنهيت فصلًا على الأقل في برنامجك، وأكملت 12 وحدة أو أكثر؟":"Have you completed at least one semester in your program and 12 units or more?","أنهيت فصلًا على الأقل في برنامجك الحالي":"You completed at least one semester in your current program","هل أنهيت فصلًا على الأقل في برنامجك الحالي؟":"Have you completed at least one semester in your current program?","أكملت جميع المقررات التأسيسية في الكلية":"You completed all the college's foundation courses","هل أكملت جميع المقررات التأسيسية في الكلية؟":"Have you completed all the college's foundation courses?","معدلك ما يقل عن معدل التخصيص في البرنامج المطلوب":"Your GPA is at least the program's allocation GPA","هل معدلك يساوي معدل التخصيص في البرنامج المطلوب أو أعلى منه؟":"Is your GPA equal to or higher than the program's allocation GPA?","تحفظ جزأين على الأقل من القرآن الكريم":"You have memorized at least two parts (juz) of the Holy Quran","هل تحفظ جزأين على الأقل من القرآن الكريم؟":"Have you memorized at least two parts (juz) of the Holy Quran?","اجتزت جميع مقررات السنة الأولى، وأمضيت بعدها فصلًا على الأقل في برنامجك":"You passed all first-year courses and then spent at least one semester in your program","هل اجتزت جميع مقررات السنة الأولى، وأمضيت بعدها فصلًا على الأقل في برنامجك؟":"Have you passed all first-year courses and then spent at least one semester in your program?","اجتزت 103 انجل أو ما يعادله":"You passed ENGL 103 or its equivalent","هل اجتزت 103 انجل أو ما يعادله؟":"Have you passed ENGL 103 or its equivalent?","اجتزت 101 نهج (مهارات جامعية)":"You passed CI 101 (University Skills)","هل اجتزت 101 نهج (مهارات جامعية)؟":"Have you passed CI 101 (University Skills)?","ما عليك مخالفات أكاديمية أو تأديبية":"You have no academic or disciplinary violations","هل عليك مخالفات أكاديمية أو تأديبية؟":"Do you have any academic or disciplinary violations?","ما سبق أن حوّلت بين برامج الكلية":"You have not transferred between the college's programs before","هل سبق أن حوّلت بين برامج الكلية؟":"Have you transferred between the college's programs before?","ما اجتزت أكثر من 60% من ساعات التخرج في برنامجك":"You have not passed more than 60% of your program's graduation hours","هل اجتزت أكثر من 60% من ساعات التخرج في برنامجك؟":"Have you passed more than 60% of your program's graduation hours?","اجتزت مقررات المستوى الثاني (فنون عام) بمعدل 3.00 أو أعلى":"You passed the level-two courses (general arts) with a GPA of 3.00 or higher","هل اجتزت مقررات المستوى الثاني (فنون عام) بمعدل 3.00 أو أعلى؟":"Have you passed the level-two courses (general arts) with a GPA of 3.00 or higher?","اجتزت مقررات المستوى الثاني (فنون عام) بمعدل 4.00 أو أعلى":"You passed the level-two courses (general arts) with a GPA of 4.00 or higher","هل اجتزت مقررات المستوى الثاني (فنون عام) بمعدل 4.00 أو أعلى؟":"Have you passed the level-two courses (general arts) with a GPA of 4.00 or higher?","متوسط تقديرك (ب) في مقررات الرياضيات":"Your average grade in math courses is (B)","هل متوسط تقديرك (ب) أو أعلى في مقررات الرياضيات؟":"Is your average grade in math courses (B) or higher?","متوسط تقديرك (ب) في مقررات الإحصاء":"Your average grade in statistics courses is (B)","هل متوسط تقديرك (ب) أو أعلى في مقررات الإحصاء؟":"Is your average grade in statistics courses (B) or higher?","أنهيت فصلًا بعد السنة الأولى بما لا يقل عن 12 وحدة، غير مقررات الدراسات الإسلامية واللغة العربية":"You completed a semester after the first year with at least 12 units, not counting Islamic studies and Arabic courses","هل أنهيت فصلًا بعد السنة الأولى، فيه 12 وحدة أو أكثر غير مقررات الدراسات الإسلامية واللغة العربية؟":"Have you completed a semester after the first year with 12 units or more, not counting Islamic studies and Arabic courses?","ما سبق لك التحويل لهذه الكلية":"You have not transferred to this college before","هل سبق لك التحويل لهذه الكلية؟":"Have you transferred to this college before?","أنهيت جميع مقررات المستوى الرابع في برنامجك":"You completed all level-four courses in your program","هل أنهيت جميع مقررات المستوى الرابع في برنامجك؟":"Have you completed all level-four courses in your program?","المدة المتبقية لك تكفي لإنهاء متطلبات التخرج":"Your remaining time is enough to finish the graduation requirements","هل المدة المتبقية لك تكفي لإنهاء متطلبات التخرج؟":"Is your remaining time enough to finish the graduation requirements?","أنهيت فصلًا بعد السنة الأولى بما لا يقل عن 12 وحدة، فيها متطلب جامعة واحد كحد أقصى":"You completed a semester after the first year with at least 12 units, including no more than one university requirement","هل أنهيت فصلًا بعد السنة الأولى، فيه 12 وحدة أو أكثر ومتطلب جامعة واحد كحد أقصى؟":"Have you completed a semester after the first year with 12 units or more, including no more than one university requirement?","المعدل من 5: ⁧أ+⁩ (⁦A+⁩) = 5، ⁧أ⁩ (⁦A⁩) = 4.75، ⁧ب+⁩ (⁦B+⁩) = 4.5، ⁧ب⁩ (⁦B⁩) = 4، ⁧ج+⁩ (⁦C+⁩) = 3.5، ⁧ج⁩ (⁦C⁩) = 3، ⁧د+⁩ (⁦D+⁩) = 2.5، ⁧د⁩ (⁦D⁩) = 2، والرسوب والحرمان = 1.":"GPA is out of 5: A+ = 5, A = 4.75, B+ = 4.5, B = 4, C+ = 3.5, C = 3, D+ = 2.5, D = 2. Fail and denied = 1."},AG={'A+':'أ+','A':'أ','B+':'ب+','B':'ب','C+':'ج+','C':'ج','D+':'د+','D':'د','F':'هـ','DN':'ح'},LG={'أ':'A','ب':'B','ج':'C','د':'D'};
+function isEn(){return document.documentElement.lang==='en'}
+/* اتجاه الحركة: 1 للعربي و-1 للإنجليزي */
+function G(){return isEn()?-1:1}
+function lat(s){return String(s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/٫/g,'.').replace(/٪/g,'%')}
+function both(g){return '\u2066'+g+'\u2069 / \u2067'+AG[g]+'\u2069'}
+var RX=[[/^(\d+) من (\d+)$/,'$1 of $2'],
+  [/^([\d.]+) (?:ساعات|ساعة)، ([\d.]+) نقطة$/,'$1 hours, $2 points'],[/^ارتفع ([\d.]+)$/,'Up $1'],[/^نزل ([\d.]+)$/,'Down $1'],[/^شيّك على تحويلك بمعدل ([\d.]+)$/,'Check transfer with a $1 GPA'],
+  [/^المعدل لا يقل عن ([\d.]+)$/,'GPA of at least $1'],[/^معدلك ([\d.]+)$/,'Your GPA is $1'],[/^نسبتك ([\d.]+%)$/,'Your score is $1'],[/^النسبة المركبة لا تقل عن ([\d.]+%)$/,'Composite score of at least $1'],
+  [/^من ([\d.]+%)، قبل الاختبار التحريري$/,'out of $1, before the written test'],[/^من ([\d.]+)$/,'out of $1'],[/^المادة (\d+)$/,'Course $1'],[/^اسم المادة (\d+)$/,'Course $1 name'],[/^ساعات المادة (\d+)$/,'Course $1 hours'],[/^تقدير المادة (\d+)$/,'Course $1 grade'],[/^احذف المادة (\d+)$/,'Delete course $1'],
+  [/^ساعة$/,'1 hour'],[/^ساعتان$/,'2 hours'],[/^(\d+) ساعات$/,'$1 hours']];
+function tr(s){
+  s=String(s);
+  if(!isEn())return arabic(s).replace(/\(([أبجد])(\+?)\)/g,function(_,g,p){return '('+g+p+' / \u2066'+LG[g]+p+'\u2069)'});
+  if(!/[\u0621-\u066A]/.test(s))return s;
+  var t=lat(s),k=t.trim(),o=EN[k],m;
+  if(o==null&&(m=/^التحويل إلى (.+)$/.exec(k)))o='Transfer to '+tr(m[1]);
+  if(o==null&&(m=/^كلية (.+)$/.exec(k))&&EN[m[1]])o='College of '+EN[m[1]];
+  if(o==null)RX.some(function(r){if(r[0].test(k)){o=k.replace(r[0],r[1]);return true}});
+  return o==null?t:t.replace(k,function(){return o});
+}
+function arabic(s){return lat(s).replace(/(\d)\.(?=\d)/g,'$1٫').replace(/(\d)%/g,'$1٪').replace(/\d/g,function(d){return String.fromCharCode(1632+ +d)})}
+function ar(s){return isEn()?lat(s):arabic(s)}
 (function(){
-  var W=/^(SCRIPT|STYLE)$/;
+  var W=/^(SCRIPT|STYLE)$/,AT=['aria-label','placeholder','title','label'];
+  function text(n){
+    if(n.__t!==n.data)n.__o=n.data;
+    var x=tr(n.__o);n.__t=x;if(x!==n.data)n.data=x;
+  }
   function node(n){
-    if(n.nodeType===3){if(/\d/.test(n.data)&&!(n.parentNode&&W.test(n.parentNode.nodeName)))n.data=ar(n.data);return}
-    if(n.nodeType!==1||W.test(n.nodeName))return;
-    if(n.placeholder&&/\d/.test(n.placeholder))n.placeholder=ar(n.placeholder);
+    if(n.nodeType===3){if(!(n.parentNode&&W.test(n.parentNode.nodeName)))text(n);return}
+    if(n.nodeType!==1||W.test(n.nodeName)||n.hasAttribute('data-keep'))return;
+    AT.forEach(function(a){
+      if(!n.hasAttribute(a))return;var v=n.getAttribute(a),h=n.__a||(n.__a={});
+      if(!h[a]||h[a].t!==v)h[a]={o:v};
+      h[a].t=tr(h[a].o);if(h[a].t!==v)n.setAttribute(a,h[a].t);
+    });
     if(n.nodeName==='INPUT')field(n);
     for(var c=n.firstChild;c;c=c.nextSibling)node(c);
   }
   function field(i){
     var v=i.value,x=v.replace(/[۰-۹]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-144)});
-    if(i.inputMode==='decimal')x=x.replace(/[.,،]/g,'٫');
-    x=ar(x);if(x===v)return;
+    if(i.inputMode==='decimal')x=x.replace(/[.,،٫]/g,isEn()?'.':'٫');
+    x=i.classList.contains('num')?ar(x):isEn()?x:arabic(x);if(x===v)return;
     var on=document.activeElement===i,a=on&&i.selectionStart,b=on&&i.selectionEnd;i.value=x;if(on)try{i.setSelectionRange(a,b)}catch(_){}
   }
   document.addEventListener('input',function(e){if(e.target.nodeName==='INPUT'&&!e.isComposing)field(e.target)},true);
   window.arFields=function(){all('input').forEach(field)};
-  new MutationObserver(function(l){l.forEach(function(m){if(m.type==='characterData')node(m.target);else [].forEach.call(m.addedNodes,node)})}).observe(document.body,{childList:true,characterData:true,subtree:true});
-  node(document.body);
+  new MutationObserver(function(l){l.forEach(function(m){if(m.type==='characterData'){if(m.target.data!==m.target.__t&&!(m.target.parentNode&&m.target.parentNode.closest('[data-keep]')))text(m.target)}else if(!(m.target.closest&&m.target.closest('[data-keep]')))[].forEach.call(m.addedNodes,node)})}).observe(document.body,{childList:true,characterData:true,subtree:true});
+  function label(){all('.lang').forEach(function(b){b.lastChild.textContent=isEn()?'العربية':'English';b.lang=isEn()?'ar':'en';b.setAttribute('aria-label',isEn()?'التبديل إلى العربية':'Switch to English')})}
+  function swap(){
+    var h=document.documentElement,en=!isEn();pager.flush();if(leave)leave();
+    h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';try{localStorage.setItem('ksu-lang',h.lang)}catch(_){}
+    node(document.body);label();wizBar();syncNav();
+    all('.meter i').forEach(function(e){e.style.transition='none';e.style.transform=e.style.transform.replace(/translateX\((-?)/,function(_,s){return 'translateX('+(s?'':'-')});void e.offsetWidth;e.style.transition=''});
+    if(!calm.matches&&document.body.animate)document.body.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
+  }
+  all('.lang').forEach(function(b){b.onclick=swap});
+  node(document.body);label();
 })();
-
+/* ===== قائمة التقدير والساعات ===== */
+var gOpen=null;
+/* انسدال: القائمة تطول من طرف الخانة والكلام ثابت، وترجع تنطوي فيها */
+function gmove(p,up,out){
+  var h=p.offsetHeight,c=calm.matches;p.getAnimations().forEach(function(x){x.cancel()});if(!c)p.style.overflow='hidden';
+  var a=p.animate(c?[{opacity:0},{opacity:1}]:[{height:'44px',transform:up?'translateY('+(h-44)+'px)':'none',opacity:0},{opacity:1,offset:.22},{height:h+'px',transform:'none',opacity:1}],
+    {duration:c?(out?120:160):out?210:320,easing:c?'ease':out?'cubic-bezier(.4,0,.6,1)':'cubic-bezier(.32,.72,0,1)',fill:'both',direction:out?'reverse':'normal'});
+  if(!out)a.onfinish=function(){a.cancel();p.style.overflow=''};return a;
+}
+function gname(g){return '<b dir="ltr">'+g+'</b><i dir="rtl">'+AG[g]+'</i>'}
+function gclose(now){
+  var o=gOpen;if(!o)return;gOpen=null;o.b.setAttribute('aria-expanded','false');o.b.classList.remove('open');
+  var p=o.p;if(now||!p.animate)return p.remove();p.style.pointerEvents='none';p.setAttribute('aria-hidden','true');
+  gmove(p,o.up,true).onfinish=function(){p.remove()};
+}
+function hname(h){return +h===1?'ساعة':+h===2?'ساعتان':h+' ساعات'}
+function gpaint(s,b,hrs){if(hrs){b.innerHTML='<span>'+hname(s.value)+'</span>';return}b.classList.toggle('set',!!s.value);b.innerHTML=s.value?gname(s.value):'<span>التقدير</span>'}
+function gpick(s,hrs){
+  var b=document.createElement('button');b.type='button';b.className='gbtn';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',s.getAttribute('aria-label'));
+  s.hidden=true;s.after(b);gpaint(s,b,hrs);
+  function set(v){s.value=v;gpaint(s,b,hrs);s.dispatchEvent(new Event('change',{bubbles:true}));if(gOpen)all('[data-g]',gOpen.p).forEach(function(x){x.setAttribute('aria-checked',String(x.dataset.g===v))});gclose()}
+  b.onclick=function(){
+    var was=gOpen&&gOpen.b===b;gclose();if(was)return;
+    var p=document.createElement('div');p.setAttribute('role','radiogroup');p.setAttribute('aria-label',s.getAttribute('aria-label'));
+    b.classList.add('open');b.setAttribute('aria-expanded','true');gOpen={b:b,p:p};
+      p.className='gpop'+(hrs?' hrs':'');
+      p.innerHTML=(hrs?[1,2,3,4,5,6,7,8].map(function(h){return [String(h),'<span>'+hname(h)+'</span>']}):GR.map(function(g){return [g[0],gname(g[0])+'<span>'+g[2]+'</span>']})).map(function(o){return '<button type="button" role="radio" class="g1" data-g="'+o[0]+'" aria-checked="'+(s.value===o[0])+'">'+o[1]+'</button>'}).join('');all('[data-g]',p).forEach(function(x){x.onclick=function(){set(x.dataset.g)}});document.body.appendChild(p);
+      var r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),y=r.bottom+8;
+      if(y+h>innerHeight-12)y=r.top-8-h>12?r.top-8-h:Math.max(12,innerHeight-h-12);
+      p.style.left=x+'px';p.style.top=y+scrollY+'px';p.style.transformOrigin=(r.left+r.width/2-x)+'px '+Math.max(0,Math.min(h,r.top+r.height/2-y))+'px';
+      gOpen.up=y+h/2<r.top+r.height/2;p.classList.toggle('up',gOpen.up);gmove(p,gOpen.up);
+  };
+}
+document.addEventListener('pointerdown',function(e){if(gOpen&&!gOpen.p.contains(e.target)&&!gOpen.b.contains(e.target)&&!e.target.closest('.gbtn'))gclose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gOpen){var b=gOpen.b;gclose();b.focus()}});
+/* ===== الشرح بالخطوات: تتعتم الصفحة ويبقى المطلوب واضحًا ===== */
+var tour=null;
+(function(){
+  var html=document.documentElement,vis=function(e){return e&&e.offsetParent};
+  function num(id,max){var v=toNumber($(id).value);return !isNaN(v)&&v<=max}
+  function rowEl(){return all('.course').filter(function(d){return d._r===tour.row})[0]}
+  function put(id){return {el:function(){return $('f-'+id)}}}
+  function st(o,x){for(var k in x)o[k]=x[k];return o}
+  var STEPS={
+    prev:function(){
+      var first={skip:'أول فصل لي',onskip:function(){['ph','pg'].forEach(function(k){if($(k).value){$(k).value='';$(k).dispatchEvent(new Event('input',{bubbles:true}))}});group('course')}};
+      return [st(st(put('ph'),{t:'اكتب ساعاتك السابقة',d:'مجموع ساعاتك اللي دخلت في معدلك قبل هذا الفصل. تلقاها في سجلك الأكاديمي.',ok:function(){return num('ph',300)}}),first),
+        st(put('pg'),{t:'اكتب معدلك التراكمي',d:'معدلك من 5 قبل هذا الفصل، مثل ما هو في سجلك.',ok:function(){return num('pg',5)}})];
+    },
+    course:function(){
+      var g=function(){return !!(tour.row&&tour.row.g)},b=function(n){return function(){var r=rowEl();return r&&r.querySelectorAll('.gbtn')[n]}};
+      return [{el:function(){var r=rowEl();return r&&r.querySelector('input')},t:'اكتب اسم المادة',d:'الاسم اختياري، يساعدك تفرّق بين موادك. تقدر تتركه فاضي.',ok:function(){return true}},
+        {el:b(0),t:'اختر ساعات المادة',d:'اضغط الخانة واختر عدد الساعات المعتمدة، وتلقاها في جدولك. إذا كانت 3 ساعات، اضغط التالي.',ok:function(){return true},auto:1},
+        {el:b(1),t:'اختر تقديرك',d:'اختر الرمز اللي حصلت عليه أو تتوقعه. نقاط المادة = الساعات × نقاط التقدير.',ok:g,auto:1}];
+    },
+    add:function(){return [{el:function(){return $('add')},k:'add',t:'عندك مادة ثانية؟',d:'أضف كل مواد الفصل عشان يطلع معدلك صحيح. وإذا خلصت، شوف النتيجة.',ok:function(){return true},yes:'خلصت',skip:'أضف مادة',onskip:function(){$('add').click();added()}}]},
+    res:function(){return [{el:function(){return document.querySelector('#gres .two')},t:'هذا معدلك',d:'الفصلي = مجموع نقاط موادك ÷ ساعات الفصل. والتراكمي يحسب معها فصولك السابقة. غيّر أي تقدير ويتحدث المعدل مباشرة.',ok:function(){return true}}]},
+    1:function(){
+      var sel=function(id,t,d){return {el:function(){return $(id).closest('.sel')},t:t,d:d,ok:function(){return !!$(id).value},auto:1}};
+      var l=[sel('from','اختر كليتك الحالية','الكلية اللي أنت مسجل فيها الآن. بعض التخصصات ما تقبل إلا من كليات محددة.'),sel('to','اختر الكلية اللي تبيها','الكلية اللي ناوي تحوّل لها.')];
+      if(vis($('w-major')))l.push(sel('major','اختر التخصص','كل تخصص له شروط ومعدل مختلف.'));
+      return l;
+    },
+    2:function(){
+      var F=[['gpa',5,'اكتب معدلك التراكمي','معدلك الحالي من 5. هو أول شرط، ويدخل في نسبتك المركبة.'],['m',5,'اكتب معدلك في الرياضيات والإحصاء والفيزياء','احسب معدل هذي المقررات بس، من صفحة المعدل.'],['q',100,'اكتب درجة القدرات','درجتك من 100 في اختبار القدرات العامة.'],['t',100,'اكتب درجة التحصيلي','درجتك من 100 في الاختبار التحصيلي.']].filter(function(f){return vis($('f-'+f[0]))});
+      var sx=vis($('w-sex')),l=[];
+        if(sx)l.push({el:function(){return $('w-sex')},t:'طالب أو طالبة؟',d:'هذا التخصص شروطه تختلف بينهم.',ok:function(){return !!S.sex},auto:1});
+        F.forEach(function(f){l.push(st(put(f[0]),{t:f[2],d:f[3],ok:function(){return num(f[0],f[1])}}))});
+      return fin(l);
+    },
+    3:function(){
+      return fin(all('.qrow').map(function(q,i){return {el:function(){return all('.qrow')[i]},t:'جاوب على الشرط',d:'إذا ما كنت متأكدًا، اضغط التالي بدون جواب.',ok:function(){return true},auto:1}}));
+    },
+    4:function(){
+      var r=$('result'),q=function(s){return function(){return r.querySelector(s)}},l=[{el:q('.verdict'),t:'هذي نتيجتك',d:'تقول لك هل تنطبق عليك شروط التخصص، ولا باقي شيء تتأكد منه.',ok:function(){return true}}];
+      if(q('#rScore')())l.push({el:function(){return $('rScore').closest('.score')},e2:q('.rt'),t:'نسبتك المركبة',d:'تنحسب من معدلك ودرجاتك، ويتنافس عليها المتقدمون. كل ما كانت أعلى، فرصتك أفضل.',ok:function(){return true}});
+      if(q('.conds')())l.push({el:q('.conds'),t:'تفاصيل الشروط',d:'الصح: شرط متحقق. الخطأ: شرط غير متحقق. وعلامة الاستفهام: شرط تتأكد منه بنفسك.',ok:function(){return true}});
+      if(q('.seat')())l.push({el:q('.seat'),t:'انتبه لهذي',d:'الحاسبة تقول لك هل تقدر تنافس، والقبول قرار الكلية.',ok:function(){return true}});
+      return l;
+    }
+  };
+  var NAME={prev:'معدلك السابق',add:'مواد هذا الفصل',res:'النتيجة',1:'وجهتك',2:'درجاتك',3:'الشروط',4:'النتيجة'};
+  function fin(l){if(nextStep()===4)l.push({el:function(){return $('check')},k:'check',t:'اضغط شيّك على تحويلي',d:'خلصت كل البيانات. اضغط الزر وتطلع نتيجتك.',ok:function(){return true},yes:'شيّك على تحويلي'});return l}
+  function name(){return tour.g==='course'?'المادة '+(S.rows.indexOf(tour.row)+1):NAME[tour.g]}
+  function phase(){return $('result').hidden?step:4}
+  function group(g,last){
+    if(g==='course'){if(!tour.row||S.rows.indexOf(tour.row)<0||tour.g==='prev')tour.row=S.rows.filter(function(r){return !r.g})[0];if(!tour.row)g='add'}
+    tour.g=g;tour.i=last?STEPS[g]().length-1:0;show();
+  }
+  function added(){tour.row=S.rows[S.rows.length-1];tour.g='';group('course')}
+  function sync(back){setTimeout(function(){if(tour)group(phase(),back)},60)}
+  function cur(){return STEPS[tour.g]()[tour.i]}
+  function next(){
+    var s=cur();if(!s||!s.ok())return;var l=STEPS[tour.g]();
+    if(tour.i<l.length-1){tour.i++;return show()}
+    if(tour.v==='gpa')return tour.g==='prev'?group('course'):tour.g==='course'?group('add'):tour.g==='add'?group('res'):end();
+    if(tour.g===4)return end();
+    $('check').click();sync();
+  }
+  function hasPrev(){return tour.i>0||(tour.v==='gpa'?tour.g!=='prev':tour.g>1&&tour.g<4)}
+  function prev(){
+    if(tour.i>0){tour.i--;return show()}
+    if(tour.v==='gpa')return group(tour.g==='course'?'prev':tour.g==='add'?'course':'add',true);
+    $('prev').click();sync(true);
+  }
+  function box(s){var a=s.el().getBoundingClientRect(),b=s.e2&&s.e2(),t=a.top;if(b)t=Math.min(t,b.getBoundingClientRect().top);return {left:a.left,top:t,width:a.width,height:a.bottom-t}}
+  function show(){
+    gclose();var s=cur(),l=STEPS[tour.g](),c=tour.c,el=s&&s.el();if(!el)return end();
+    tour.s=s;tour.tok={};tour.from=tour.now;tour.t0=performance.now();
+    var last=tour.g===4&&tour.i===l.length-1||tour.g==='res';
+    c.innerHTML='<div class="th"><span><b>'+name()+'</b>'+(l.length>1?'<i>'+(tour.i+1)+' من '+(tour.g===1&&!S.ct?3:l.length)+'</i>':'')+'</span><button type="button" class="tx">إنهاء</button></div><div class="tt" id="tourT">'+s.t+'</div><p>'+s.d+'</p><div class="tb">'+
+      '<button type="button" class="tn">'+(s.yes||(last?'تمام':'التالي'))+'</button>'+(s.skip?'<button type="button" class="tk">'+s.skip+'</button>':'')+(hasPrev()?'<button type="button" class="tp">السابق</button>':'')+'</div><span class="ta" aria-hidden="true"></span>';
+    c.querySelector('.tx').onclick=function(){end()};c.querySelector('.tn').onclick=next;
+    if(s.skip)c.querySelector('.tk').onclick=s.onskip;if(hasPrev())c.querySelector('.tp').onclick=prev;
+    ok();c.focus({preventScroll:true});if(!calm.matches)all('.tt,p',c).forEach(function(e){e.animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'})});
+    document.body.style.paddingBottom=c.offsetHeight+80+'px';
+    var vv=view_(),r=box(s),need=c.offsetHeight+30,y=r.top-vv.t,room=vv.h-r.height-need,want=Math.max(tour.top+14,Math.min(room>0?room*.42:tour.top+14,vv.h*.34));
+    if(y<tour.top+8||y+r.height+need>vv.h)scrollTo({top:Math.max(0,scrollY+y-want),behavior:calm.matches?'auto':'smooth'});
+  }
+  function ok(){if(tour)tour.c.querySelector('.tn').disabled=!tour.s.ok()}
+  function view_(){var v=window.visualViewport;return v?{t:v.offsetTop,h:v.height}:{t:0,h:innerHeight}}
+  function frame(){
+    if(!tour)return;var el=tour.s&&tour.s.el(),c=tour.c;
+    if(el){
+      var r=box(tour.s),P=tour.s.k==='add'||tour.s.k==='check'?7:6,v=view_(),ch=c.offsetHeight,cw=c.offsetWidth,W=html.clientWidth;
+      var h={x:r.left-P,y:r.top-P,w:r.width+2*P,h:r.height+2*P},dn=h.y+h.h+14+ch<=v.t+v.h-10,up=h.y-14-ch>=v.t+tour.top,cy=dn?h.y+h.h+14:up?h.y-14-ch:v.t+v.h-ch-12;
+      var side=dn?'dn':up?'up':'',cx=Math.max(12,Math.min(W-cw-12,h.x+h.w/2-cw/2)),n={x:h.x,y:h.y,w:h.w,h:h.h,cx:cx,cy:cy},f=tour.from,k=calm.matches||!f?1:Math.min(1,(performance.now()-tour.t0)/360);k=1-Math.pow(1-k,4);
+      if(k<1)for(var q in n)n[q]=f[q]+(n[q]-f[q])*k;tour.now=n;
+      tour.h.style.cssText='width:'+n.w+'px;height:'+n.h+'px;transform:translate('+n.x+'px,'+n.y+'px)';
+      c.style.transform='translate('+n.cx+'px,'+n.cy+'px)';c.style.setProperty('--ax',Math.max(26,Math.min(cw-26,h.x+h.w/2-cx))+'px');
+      if(c.dataset.p!==side)c.dataset.p=side;c.classList.toggle('off',!!gOpen);
+    }
+    tour.raf=requestAnimationFrame(frame);
+  }
+  function inside(t){if(!tour||!t.closest)return false;var e=tour.s&&tour.s.el();return tour.c.contains(t)||!!t.closest('.gpop')||!!e&&e.contains(t)}
+  function start_(){
+    if(tour)return;var v=document.getElementById('gpa-p').offsetParent&&$('tab-gpa').getAttribute('aria-selected')==='true'?'gpa':'tahweel',h=document.createElement('div'),c=document.createElement('div');
+    h.className='thole';c.className='tcard';c.tabIndex=-1;c.setAttribute('role','dialog');c.setAttribute('aria-labelledby','tourT');c.setAttribute('aria-live','polite');
+    document.body.append(h,c);html.classList.add('touring');tour={v:v,h:h,c:c,top:10,row:null};
+    if(!calm.matches)[h,c].forEach(function(e){e.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})});
+    group(v==='gpa'?'prev':phase());frame();
+  }
+  function end(){
+    if(!tour)return;var t=tour;tour=null;cancelAnimationFrame(t.raf);gclose();html.classList.remove('touring');document.body.style.paddingBottom='';
+    [t.h,t.c].forEach(function(e){e.style.pointerEvents='none';if(calm.matches||!e.animate)return e.remove();e.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease',fill:'both'}).onfinish=function(){e.remove()}});
+  }
+  var had=false;
+  document.addEventListener('pointerdown',function(){had=!!gOpen},true);
+  document.addEventListener('mousedown',function(e){if(tour&&!inside(e.target))e.preventDefault()},true);
+  document.addEventListener('click',function(e){
+    if(!tour||!e.isTrusted)return;if(inside(e.target))return;
+    e.preventDefault();e.stopPropagation();if(!had)end();
+  },true);
+  function auto(){var s=tour&&tour.s,k=tour&&tour.tok;if(s&&s.auto)setTimeout(function(){if(tour&&tour.tok===k&&s.ok())next()},460)}
+  document.addEventListener('click',function(e){
+    if(!tour||!e.isTrusted||tour.c.contains(e.target))return;var s=tour.s,el=s.el();if(!el||!el.contains(e.target))return;
+    if(s.k==='add')setTimeout(function(){if(tour)added()});else if(s.k==='check')sync();
+    else{setTimeout(ok);if(e.target.closest('.yn,.dbtn'))auto()}
+  });
+  document.addEventListener('change',function(e){if(!tour)return;setTimeout(ok);if(e.target.nodeName==='SELECT')auto()});
+  document.addEventListener('input',function(){if(tour)setTimeout(ok)});
+  document.addEventListener('keydown',function(e){
+    if(!tour)return;if(e.key==='Escape'){if(!gOpen)end()}
+    else if(e.key==='Enter'&&e.target.nodeName==='INPUT'){e.preventDefault();e.stopPropagation();next()}
+  },true);
+  document.addEventListener('focusin',function(e){if(tour&&!inside(e.target))tour.c.focus({preventScroll:true})});
+  addEventListener('popstate',end);
+  all('#gpa-p>h2:first-of-type,.step h2').forEach(function(h){
+    var w=document.createElement('div'),b=document.createElement('button');w.className='hrow';b.type='button';b.className='why';b.setAttribute('aria-label','اشرح لي بالخطوات');b.title='اشرح لي بالخطوات';
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M12 7.2v5.6"/><path d="M12 16.4v.01"/></svg>';
+    h.replaceWith(w);w.append(h,b);b.onclick=start_;
+  });
+})();
 /* ===== حفظ النتيجة صورة ===== */
 var LAST=null,GLAST=null;
 function saveCard(kind){
   var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var c=cv.getContext('2d'),f=function(w,s){return w+' '+s+"px 'IBM Plex Sans Arabic',sans-serif"},INK='#000000',MUT='#5F6468',BLUE='#0084BD',M=96;
-  var txt=function(t,x,y,font,col,al){c.font=font;c.fillStyle=col;c.textAlign=al||'right';c.direction='rtl';c.fillText(ar(t),x,y)};
-  var fit=function(t,x,y,w,s,col){while(s>30&&(c.font=f(w,s),c.measureText(t).width>W-2*M))s-=2;txt(t,x,y,f(w,s),col)};
+  var txt=function(t,x,y,font,col,al){if(isEn()){x=W-x;al='left'}c.font=font;c.fillStyle=col;c.textAlign=al||'right';c.direction=isEn()?'ltr':'rtl';c.fillText(tr(t),x,y)};
+  var fit=function(t,x,y,w,s,col){while(s>30&&(c.font=f(w,s),c.measureText(tr(t)).width>W-2*M))s-=2;txt(t,x,y,f(w,s),col)};
   var line=function(y){c.fillStyle='#E1E6EA';c.fillRect(M,y,W-2*M,2)};
   var draw=function(){
     c.fillStyle='#fff';c.fillRect(0,0,W,H);
@@ -975,7 +1240,7 @@ function log(d){
 }
 
 $('brand').onclick=function(e){e.preventDefault()};
-function syncNav(k){k=typeof k==='string'?k:want();document.title=k==='gpa'?'حاسبة المعدل: حساب معدل جامعة الملك سعود من 5':k==='tahweel'?'شروط التحويل الداخلي والنسبة المركبة | جامعة الملك سعود':'حساب المعدل والمركبة جامعة الملك سعود وشروط التحويل 1448'}
+function syncNav(k){k=typeof k==='string'?k:want();document.title=tr(k==='gpa'?'حاسبة المعدل: حساب معدل جامعة الملك سعود من 5':k==='tahweel'?'شروط التحويل الداخلي والنسبة المركبة | جامعة الملك سعود':'حساب المعدل والمركبة جامعة الملك سعود وشروط التحويل 1448')}
 addEventListener('popstate',function(){render();syncNav()});addEventListener('hashchange',syncNav);syncNav();
 
 /* ===== شروط التحويل: عمادة شؤون القبول والتسجيل، العام 1448هـ (2026/2027) =====
@@ -1228,18 +1493,20 @@ function removeRow(r){
   return j;
 }
 function drawRows(){
+  gclose(true);
   var box=$('rows');box.textContent='';
   S.rows.forEach(function(r,i){
     var d=document.createElement('div');d.className='course';d._r=r;var w=document.createElement('div');w.className='swipe';w.innerHTML='<span aria-hidden="true">احذف</span>';w.appendChild(d);
     var hs='';for(var h=1;h<=8;h++)hs+='<option value="'+h+'">'+(h===1?'ساعة':h===2?'ساعتان':h+' ساعات')+'</option>';
     d.innerHTML='<input type="text" autocomplete="off" maxlength="40" placeholder="المادة '+(i+1)+'" aria-label="اسم المادة '+(i+1)+'">'+
       '<select aria-label="ساعات المادة '+(i+1)+'">'+hs+'</select>'+
-      '<select aria-label="تقدير المادة '+(i+1)+'"><option value="">التقدير</option>'+GR.map(function(g){return '<option value="'+g[0]+'">\u200E'+g[0]+'\u200E</option>'}).join('')+'</select>'+
+      '<select aria-label="تقدير المادة '+(i+1)+'"><option value="">التقدير</option>'+GR.map(function(g){return '<option value="'+g[0]+'">'+both(g[0])+'</option>'}).join('')+'</select>'+
       '<span class="pts num"></span><button type="button" class="x" aria-label="احذف المادة '+(i+1)+'"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
     var n=d.querySelector('input'),s=all('select',d),p=d.querySelector('.pts');
     n.value=r.n;s[0].value=r.h;s[1].value=r.g;
-    function upd(){s[1].className=r.g?'set':'';p.textContent=r.g?show(r.h*GP[r.g]):'';p.title=r.g?'النقاط':''}
+    function upd(){s[1].className=r.g?'set':'';p.textContent=r.g?show(r.h*GP[r.g]):'';p.title=r.g?tr('النقاط'):''}
     upd();
+    gpick(s[0],true);gpick(s[1]);
     n.oninput=function(){r.n=n.value;save()};
     s[0].onchange=function(){r.h=+s[0].value;upd();save();gres()};
     s[1].onchange=function(){r.g=s[1].value;upd();anim(p,{opacity:0,transform:'translateY(6px)'},220);save();gres()};
@@ -1272,7 +1539,7 @@ function gres(){
   var c=r.cum==null?null:r2(r.cum),df=r.prev!=null?r2(c-r2(r.prev)):0;
   var hon=c==null?'':c>=4.75?'الأولى':c>=4.25?'الثانية':'';
   el.innerHTML='<div class="two">'+box('المعدل الفصلي',r.sem,'sem')+box('المعدل التراكمي',r.cum,'cum')+'</div>'+
-    '<div class="meter"><i style="transform:translateX('+(100-seen.cum/5*100)+'%)"></i></div><div class="facts">'+
+    '<div class="meter"><i style="transform:translateX('+(100-seen.cum/5*100)*G()+'%)"></i></div><div class="facts">'+
     fact('ساعات الفصل ونقاطه',r.h+hrs(r.h)+f2(r.p)+' نقطة')+
     (r.prev!=null?fact('المجموع التراكمي',show(r.th)+hrs(r.th)+f2(r.tp)+' نقطة')+fact('تغيّر التراكمي',df?(df>0?'ارتفع ':'نزل ')+f2(Math.abs(df)):'بدون تغيير'):'')+
     (hon?fact('مرتبة الشرف',hon+'، إذا انطبقت بقية الشروط'):'')+'</div>'+
@@ -1285,7 +1552,7 @@ function gres(){
 $('add').onclick=function(){S.rows.push({n:'',h:3,g:''});save();flip(drawRows);undoOff()};
 ['input','change'].forEach(function(e){$('gpa-p').addEventListener(e,function(v){if(e==='input'||v.target.nodeName==='SELECT')setTimeout(undoOff)})});
 
-$('gtab').innerHTML=GR.map(function(g,i){return '<tr style="animation-delay:'+i*30+'ms"><td>'+g[0]+'</td><td><bdi dir="'+(g[0]==='F'?'rtl':'ltr')+'">'+g[3]+'</bdi></td><td>'+g[1].toFixed(2)+'</td><td>'+g[2]+'</td></tr>'}).join('');
+$('gtab').innerHTML=GR.map(function(g,i){return '<tr style="animation-delay:'+i*30+'ms"><td>'+both(g[0])+'</td><td><bdi dir="'+(g[0]==='F'?'rtl':'ltr')+'">'+g[3]+'</bdi></td><td>'+g[1].toFixed(2)+'</td><td>'+g[2]+'</td></tr>'}).join('');
 function start(d){load(d);['gpa','m','q','t','ph','pg'].forEach(function(k){$(k).value=S[k]});var to=new URLSearchParams(location.search).get('to');if(to&&COL[to]&&!d){if(S.ct!==to){S.ct=to;S.major='';var c0=COL[to];if(!c0.no&&c0.p.length===1&&c0.p[0].n.length===1)S.major=c0.p[0].n[0]}history.replaceState(null,'',location.pathname+location.hash)}arFields();drawMove();step=1;wizPaint();drawRows();gres();clrPaint();render()}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return S});
