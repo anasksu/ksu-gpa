@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://ksu-gpa-stats.anasksu0.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شروط التحويل إلى التثقيف الصحي جامعة الملك سعود 1448</title>
 <meta name="description" content="شروط التحويل إلى تخصص التثقيف الصحي في جامعة الملك سعود 1448: المعدل لا يقل عن 3.75.">
@@ -30,5 +30,25 @@
 <h2>تخصصات ثانية في كلية العلوم الطبية التطبيقية</h2><ul class="links"><li><a href="../optometry-doctor/">البصريات، معدل ٣٫٧٥</a></li><li><a href="../clinical-nutrition/">التغذية الإكلينيكية، معدل ٣٫٧٥</a></li><li><a href="../biomedical-technology/">التكنولوجيا الطبية الحيوية، معدل ٣٫٧٥</a></li><li><a href="../respiratory-therapy/">العلاج التنفسي، معدل ٣٫٧٥</a></li><li><a href="../occupational-therapy/">العلاج الوظيفي، معدل ٣٫٧٥</a></li><li><a href="../radiological-sciences/">العلوم الإشعاعية، معدل ٣٫٧٥</a></li><li><a href="../dental-hygiene/">رعاية الأسنان، معدل ٣٫٧٥</a></li><li><a href="../rehabilitation-speech-hearing/">علاج أمراض النطق والسمع، معدل ٣٫٧٥</a></li><li><a href="../clinical-laboratory-sciences/">علوم المختبرات الإكلينيكية، معدل ٣٫٧٥</a></li><li><a href="../">كل شروط كلية العلوم الطبية التطبيقية</a></li><li><a href="../../">كل الكليات</a></li></ul>
 </main>
 <footer><p>الشروط من صفحة عمادة شؤون القبول والتسجيل للعام الجامعي ١٤٤٨هـ: <a href="https://dar.ksu.edu.sa/ar/internal_transfer_terms" target="_blank" rel="noopener">شروط الكليات</a> و<a href="https://dar.ksu.edu.sa/ar/int_transfer" target="_blank" rel="noopener">الشروط العامة</a>. راجعها قبل التقديم لأنها قد تتغير.</p><p>مبادرة طلابية غير رسمية، من تطوير أنس</p></footer>
+<script>(function(){function log(d){
+  if(location.hostname!=='anasksu.github.io')return;
+  try{
+    var id=localStorage.getItem('ksu-vid');
+    if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');localStorage.setItem('ksu-vid',id)}
+    d.vid=id;
+    fetch('https://ksu-gpa-stats.anasksu0.workers.dev/api/e',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+function logVisit(){
+  var n=Date.now(),l=0,h='',s='direct',L=[['google',/(^|\.)google\.|googlequicksearchbox/],['wa',/whatsapp|(^|\.)wa\.me$/],['tg',/telegram|(^|\.)t\.me$/],['x',/(^|\.)(t\.co|x\.com|twitter\.com)$|com\.twitter/],['ig',/instagram/],['snap',/snapchat/],['tt',/tiktok/],['search',/(^|\.)(bing|duckduckgo|yahoo|ecosia|yandex)\./]];
+  try{l=+localStorage.getItem('ksu-seen')||0;localStorage.setItem('ksu-seen',n)}catch(e){}
+  if(n-l<18e5&&n>=l)return;
+  try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  var a=navigator.userAgent;
+  if(h&&h!==location.hostname){s='other';for(var i=0;i<L.length;i++)if(L[i][1].test(h)){s=L[i][0];break}}
+  else if(/Instagram/.test(a))s='ig';else if(/Snapchat/.test(a))s='snap';else if(/musical_ly|BytedanceWebview|TikTok/i.test(a))s='tt';else if(/Twitter/.test(a))s='x';else if(/WhatsApp/.test(a))s='wa';
+  log({k:'v',src:s});
+}
+logVisit()})()</script>
 </body>
 </html>
